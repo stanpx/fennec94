@@ -11,7 +11,7 @@ gnome-disk-utility
 gnome-keyring
 gnome-online-accounts
 gnome-screenshot
-#gnome-system-log
+gnome-system-log
 gnome-system-monitor
 gnome-terminal
 nemo-fileroller
