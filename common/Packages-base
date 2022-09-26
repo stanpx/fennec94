@@ -31,8 +31,6 @@ grub
 haveged-@initsys@
 inetutils
 iptables
-ipw2100-fw
-ipw2200-fw
 jfsutils
 linux
 linux-firmware
