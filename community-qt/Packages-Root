@@ -17,12 +17,8 @@ nftables
 pacman-contrib
 hddtemp
 timeshift
-
-# That hated other
-lib32-artix-archlinux-support
-wine-mono
-wine-gecko
-winetricks
+schedtool
+breeze-icons
 
 # KDE Plasma
 plasma
@@ -31,92 +27,6 @@ kde-system
 kde-network
 kde-utilities
 kde-pim-meta
-
-# LXQT
-lxqt
-libstatgrab
-xscreensaver
-xpdf
-trojita
-
-# Applications and helpers
-scribus
-veracrypt
-firefox
-firefox-dark-reader
-firefox-adblock-plus
-firefox-noscript
-firefox-ublock-origin
-libreoffice-fresh
-youtube-dl
-pulseaudio-alsa
-p7zip
-unrar
-fortune-mod
-links
-redshift
-libunrar
-torsocks
-pulseaudio-bluetooth
-frei0r-plugins
-movit
-lib32-mesa-vdpau
-libva-mesa-driver
-libva-vdpau-driver
-libva-intel-driver
-gst-plugins-good
-gst-plugins-bad
-gst-libav
-mesa-demos
-opencl-mesa
-ocl-icd
-chafa
-tigervnc
-strace
-ltrace
-lsof
-# pacman frontend
-octopi
-
-breeze-icons
-
-# Network management
-network-manager-applet
-modem-manager-gui
-
-# GTK pkgs
-geany-plugins
-#syncthing-gtk-python3
-handbrake
-audacity
-gimp
-inkscape
-hexchat
-gufw
-meld
-mcomix
-bluedevil
-transmission-sequential-qt
-
-# Misc stuff
-gtk-engines
-accountsservice
-bluez-utils
-trizen
-yaourtix
-hunspell-en_US
-picom
-
-# Qt pkgs
-kdenlive
-digikam
-smb4k
-clementine
-projectm-pulseaudio
-projectm-sdl
-telegram-desktop
-xdg-desktop-portal
-xdg-desktop-portal-kde
 konversation
 falkon
 ark
@@ -150,6 +60,103 @@ spectacle
 svgpart
 sweeper
 okular
+flameshot
+
+
+# LXQT
+lxqt
+libstatgrab
+xscreensaver
+xpdf
+trojita
+lximage-qt
+
+# Applications and helpers
+scribus
+veracrypt
+firefox
+firefox-dark-reader
+firefox-adblock-plus
+firefox-noscript
+firefox-ublock-origin
+libreoffice-fresh
+youtube-dl
+pulseaudio-alsa
+p7zip
+unrar
+fortune-mod
+links
+redshift
+torsocks
+pulseaudio-bluetooth
+frei0r-plugins
+movit
+nvidia-utils
+lib32-nvidia-utils
+nvidia-settings
+vulkan-tools
+libunrar
+vdpauinfo
+mesa-demos
+chafa
+tigervnc
+strace
+ltrace
+lsof
+# pacman frontend
+octopi
+
+
+# Network management
+network-manager-applet
+modem-manager-gui
+
+# GTK pkgs
+geany-plugins
+#syncthing-gtk-python3
+handbrake
+audacity
+gimp
+inkscape
+hexchat
+gufw
+meld
+mcomix
+bluedevil
+transmission-sequential-qt
+
+# Multimedia
+yt-dlp
+baka-mplayer
+kodi
+subdl
+subdownloader
+aegisub
+subtitleeditor
+guvcview-qt
+songrec
+mp3splt-gtk
+osdlyrics
+glyr
+
+# Misc stuff
+accountsservice
+bluez-utils
+trizen
+yaourtix
+hunspell-en_US
+picom
+
+# Qt pkgs
+kdenlive
+digikam
+smb4k
+clementine
+projectm-pulseaudio
+projectm-sdl
+telegram-desktop
+xdg-desktop-portal
+xdg-desktop-portal-kde
 
 # Uniform QT/GTK look
 kvantum-qt5
@@ -158,6 +165,7 @@ qt5ct
 breeze-gtk
 vertex-themes
 oxygen
+gtk-engines
 
 # KIO is still lacking
 gvfs-smb
@@ -165,8 +173,7 @@ gvfs-afc
 gvfs-google
 gvfs-gphoto2
 
-# Others
-virtualbox-guest-utils
+# Nice-to-haves
 mc
 screen
 tmux
@@ -176,3 +183,17 @@ testdisk
 r-linux
 extundelete
 rdesktop
+
+# Emulation
+lib32-artix-archlinux-support
+wine-mono
+wine-gecko
+winetricks
+gamescope
+steam
+lutris
+dosbox
+fs-uae-launcher
+
+# Misc
+virtualbox-guest-utils

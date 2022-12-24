@@ -16,12 +16,8 @@ nftables
 pacman-contrib
 hddtemp
 timeshift
-
-# That hated other
-lib32-artix-archlinux-support
-wine-mono
-wine-gecko
-winetricks
+schedtool
+breeze-icons
 
 # MATE
 mate
@@ -79,21 +75,17 @@ unrar
 fortune-mod
 links
 redshift
-libunrar
 torsocks
 pulseaudio-bluetooth
 frei0r-plugins
 movit
-lib32-mesa-vdpau
-libva-mesa-driver
-libva-vdpau-driver
-libva-intel-driver
-gst-plugins-good
-gst-plugins-bad
-gst-libav
+nvidia-utils
+lib32-nvidia-utils
+nvidia-settings
+vulkan-tools
+libunrar
+vdpauinfo
 mesa-demos
-opencl-mesa
-ocl-icd
 chafa
 tigervnc
 strace
@@ -102,7 +94,6 @@ lsof
 # pacman frontend
 pamac
 
-breeze-icons
 
 # Network management
 connman-gtk
@@ -131,8 +122,21 @@ claws-mail
 epiphany
 leafpad
 
+# Multimedia
+yt-dlp
+baka-mplayer
+kodi
+subdl
+subdownloader
+aegisub
+subtitleeditor
+guvcview
+songrec
+mp3splt-gtk
+osdlyrics
+glyr
+
 # Misc stuff
-gtk-engines
 accountsservice
 bluez-utils
 trizen
@@ -158,6 +162,7 @@ qt5ct
 breeze-gtk
 vertex-themes
 oxygen
+gtk-engines
 
 # KIO is still lacking
 gvfs-smb
@@ -165,8 +170,7 @@ gvfs-afc
 gvfs-google
 gvfs-gphoto2
 
-# Others
-virtualbox-guest-utils
+# Nice-to-haves
 mc
 screen
 tmux
@@ -176,3 +180,17 @@ testdisk
 r-linux
 extundelete
 rdesktop
+
+# Emulation
+lib32-artix-archlinux-support
+wine-mono
+wine-gecko
+winetricks
+gamescope
+steam
+lutris
+dosbox
+fs-uae-launcher
+
+# Misc
+virtualbox-guest-utils
