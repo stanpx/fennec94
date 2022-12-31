@@ -6,7 +6,7 @@ xdg-user-dirs
 xdg-utils
 
 # Drivers, libraries and configs
-nvidia-utils-@initsys@
+nvidia-utils
 nvidia
 xf86-input-vmmouse
 xf86-video-amdgpu
