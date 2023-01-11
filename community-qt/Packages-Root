@@ -108,8 +108,8 @@ octopi
 
 
 # Network management
-network-manager-applet
 modem-manager-gui
+network-manager-applet
 
 # GTK pkgs
 geany-plugins
@@ -123,7 +123,8 @@ gufw
 meld
 mcomix
 bluedevil
-transmission-sequential-qt
+transmission-qt
+pavucontrol-qt
 
 # Multimedia
 yt-dlp
@@ -183,6 +184,7 @@ testdisk
 r-linux
 extundelete
 rdesktop
+fastfetch-git
 
 # Emulation
 lib32-artix-archlinux-support
@@ -194,6 +196,17 @@ steam
 lutris
 dosbox
 fs-uae-launcher
+
+# Layers
+vkd3d
+vulkan-intel
+vulkan-radeon
+vulkan-swrast
+lib32-vkd3d
+lib32-vulkan-intel
+lib32-vulkan-radeon
+lib32-vulkan-mesa-layers
+
 
 # Misc
 virtualbox-guest-utils

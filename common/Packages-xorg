@@ -39,6 +39,7 @@ libva-intel-driver
 libvdpau-va-gl
 gst-plugins-good
 gst-plugins-bad
+gst-plugins-ugly
 gst-libav
 
 # Fonts

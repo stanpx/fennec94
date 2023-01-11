@@ -96,8 +96,8 @@ pamac
 
 
 # Network management
-connman-gtk
 modem-manager-gui
+connman-gtk
 
 # GTK pkgs
 geany-plugins
@@ -111,7 +111,7 @@ gufw
 meld
 mcomix
 blueman
-transmission-sequential-gtk
+transmission-gtk
 lightdm-gtk-greeter
 light-locker
 atril
@@ -121,6 +121,7 @@ thunderbird
 claws-mail
 epiphany
 leafpad
+pavucontrol
 
 # Multimedia
 yt-dlp
@@ -180,6 +181,7 @@ testdisk
 r-linux
 extundelete
 rdesktop
+fastfetch-git
 
 # Emulation
 lib32-artix-archlinux-support
@@ -191,6 +193,17 @@ steam
 lutris
 dosbox
 fs-uae-launcher
+
+# Layers
+vkd3d
+vulkan-intel
+vulkan-radeon
+vulkan-swrast
+lib32-vkd3d
+lib32-vulkan-intel
+lib32-vulkan-radeon
+lib32-vulkan-mesa-layers
+
 
 # Misc
 virtualbox-guest-utils

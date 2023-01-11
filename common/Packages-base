@@ -54,6 +54,9 @@ ntfs-3g
 ntp-@initsys@
 openssh-@initsys@
 os-prober
+pulseaudio-alsa
+pulseaudio-bluetooth
+pulseaudio-zeroconf
 reiserfsprogs
 rsync-@initsys@
 s-nail
