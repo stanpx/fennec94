@@ -161,7 +161,7 @@ xdg-desktop-portal-kde
 # Uniform QT/GTK look
 kvantum-qt5
 qt5-styleplugins
-qt5ct
+#qt5ct
 qt6ct
 breeze-gtk
 vertex-themes
