@@ -26,13 +26,8 @@ vkd3d
 vulkan-intel
 vulkan-radeon
 vulkan-swrast
-lib32-vkd3d
-lib32-vulkan-intel
-lib32-vulkan-radeon
-lib32-vulkan-mesa-layers
 
 mesa-vdpau
-lib32-mesa-vdpau
 libva-mesa-driver
 libva-vdpau-driver
 libva-intel-driver
