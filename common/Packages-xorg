@@ -56,6 +56,7 @@ tumbler
 ffmpegthumbnailer
 ffmpegthumbs
 raw-thumbnailer
+webp-pixbuf-loader
 qt5-imageformats
 gvfs-mtp
 scrot
