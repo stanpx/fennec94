@@ -1,6 +1,0 @@
-#!/bin/sh
-
-# 'plasma' group pulls plymouth, which breaks calamares mkinitcpio because of missing archlinux-logo
-for pkg in $(pacman -Qq 2>/dev/null | grep plymouth); do pacman -Rdd --noconfirm $pkg 2>/dev/null; done
-
-rm -f $0
