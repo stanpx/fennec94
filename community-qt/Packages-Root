@@ -209,3 +209,4 @@ lib32-vulkan-mesa-layers
 
 # Misc
 virtualbox-guest-utils
+jre-openjdk
