@@ -189,9 +189,12 @@ wine-gecko
 winetricks
 gamescope
 steam
-lutris
 dosbox
 fs-uae-launcher
+lutris
+lib32-alsa-plugins
+lib32-libpulse
+lib32-gnutls
 
 # Layers
 vkd3d
