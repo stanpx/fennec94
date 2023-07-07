@@ -5,7 +5,7 @@ Name=Install Artix
 GenericName=System Installer
 Keywords=calamares;system;installer;
 TryExec=calamares
-Exec=pkexec env DISPLAY=:0 XAUTHORITY=/home/artix/.Xauthority QT_QPA_PLATFORMTHEME=gtk2 calamares
+Exec=pkexec env DISPLAY=:0 XAUTHORITY=$XAUTHORITY QT_QPA_PLATFORMTHEME=gtk2 calamares
 Comment=Calamares — System Installer
 Icon=artixlinux-logo
 Terminal=false
