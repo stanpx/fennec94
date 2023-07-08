@@ -1,5 +1,5 @@
 [Desktop Entry]
-Exec=chmod +x "~/Desktop/calamares.desktop"
+Exec=chmod +x /home/artix/Desktop/calamares.desktop"
 Name=Make the installer on the desktop executable
 StartupNotify=false
 Terminal=false
