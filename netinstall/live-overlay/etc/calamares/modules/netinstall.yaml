@@ -20,8 +20,6 @@
   critical: false
   packages:
     - base
-    - chakra-live-skel
-    - cdemu-client
     - lsb-release
     - avahi
     - grub
