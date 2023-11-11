@@ -31,7 +31,6 @@ mesa-vdpau
 libva-mesa-driver
 libva-vdpau-driver
 libva-intel-driver
-libvdpau-va-gl
 gst-plugins-good
 gst-plugins-bad
 gst-plugins-ugly
