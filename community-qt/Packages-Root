@@ -158,7 +158,7 @@ xdg-desktop-portal
 xdg-desktop-portal-kde
 
 # Uniform QT/GTK look
-kvantum-qt5
+#kvantum-qt5
 qt5-styleplugins
 #qt5ct
 qt6ct
@@ -183,7 +183,7 @@ testdisk
 r-linux
 extundelete
 rdesktop
-fastfetch-git
+fastfetch
 
 # Emulation
 lib32-artix-archlinux-support
