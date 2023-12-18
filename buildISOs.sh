@@ -88,7 +88,7 @@ for profile in ${profiles[@]}; do
         [[ $init == 'openrc' ]] && cp ${WORKSPACE}/rc.conf ${PROFILES}/$profile/root-overlay/etc/
         stamp=$(timestamp)
         echo "$stamp == Begin building    ${_branch} $profile ISO with $init" >> $CWD/ISO_build.log
-        nice -n 20 buildiso${branch} -p $profile -i $init
+        nice -n 20 buildiso${branch} -p $profile -i $init -R universe
         res=$?
         rm -f ${PROFILES}/$profile/root-overlay/etc/rc.conf
         stamp=$(timestamp)
