@@ -20,21 +20,40 @@
 #   selected: true
 #   critical: false
 #   packages:
-#     - elogind-s6
 #     - base
+#     - elogind-openrc
 #     - linux
 #     - nano
 #     - grub
-- name: "Devel"
-  description: "Tools for the Artix"
+#     - sudo
+
+- name: "Development"
+  description: "Development tools"
   packages:
     - base-devel
     - artools-pkg
     - artools-iso
-- name: "Utils"
-  description: "Utils"
-  packages:
-    - networkmanager-s6
-    - syslog-ng-s6
-    - cronie-s6
+    - artix-rebuild-order
+    - artix-checkupdates
 
+- name: "Utils"
+  description: "System utils"
+  packages:
+    - networkmanager-openrc
+    - syslog-ng-openrc
+    - cronie-openrc
+
+- name: "Xorg"
+  description: "Xorg and Wayland"
+  packages:
+    - xorg-server
+
+- name: "Lxqt"
+  description: "Lxqt desktop"
+  packages:
+    - lxqt
+
+- name: "Plasma"
+  description: "Plasma desktop"
+  packages:
+    - plasma
