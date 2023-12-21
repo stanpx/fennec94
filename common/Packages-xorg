@@ -45,17 +45,17 @@ ttf-roboto
 ttf-roboto-mono
 
 # DE branding
-artix-gtk-presets
-artix-qt-presets
-xcursor-premium
+#artix-gtk-presets
+#artix-qt-presets
+#xcursor-premium
 
 # Common DE packages
-mpv
-tumbler
-ffmpegthumbnailer
-ffmpegthumbs
-raw-thumbnailer
-webp-pixbuf-loader
-qt5-imageformats
+#mpv
+#tumbler
+#ffmpegthumbnailer
+#ffmpegthumbs
+#raw-thumbnailer
+#webp-pixbuf-loader
+#qt5-imageformats
 gvfs-mtp
-scrot
+#scrot

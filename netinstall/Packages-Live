@@ -1,20 +1,13 @@
 mkinitcpio-nfs-utils
-squashfs-tools
-#nbd
 
 calamares-branding
-partitionmanager
-# calamares
+
 artix-grub-live
 artix-grub-theme
 
 virtualbox-guest-utils
-
 broadcom-wl
 
-#intel-ucode
-#amd-ucode
 artix-docs
-#konversation
 
 artix-live-@initsys@

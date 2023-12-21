@@ -1,16 +1,87 @@
 # loads by default common/packages-{base,apps,xorg}
 
 # LXQt
-lxqt
-#libstatgrab
+# lxqt-about
+# lxqt-admin
+# lxqt-config
+# lxqt-globalkeys
+# lxqt-notificationd
+# lxqt-openssh-askpass
+# lxqt-panel
+# lxqt-policykit
+# lxqt-powermanagement
+# lxqt-qtplugin
+# lxqt-runner
+# lxqt-session
+# lxqt-sudo
+# lxqt-themes
+# breeze-icons
+# breeze-gtk
+# breeze
 
-sddm-theme-artix
-network-manager-applet
+bluedevil
+breeze
+breeze-gtk
+drkonqi
+kactivitymanagerd
+kde-cli-tools
+kde-gtk-config
+kdecoration
+# kdeplasma-addons
+kgamma
+khotkeys
+kinfocenter
+kmenuedit
+kpipewire
+kscreen
+kscreenlocker
+ksshaskpass
+ksystemstats
+kwallet-pam
+kwayland-integration
+kwin
+kwrited
+layer-shell-qt
+libkscreen
+libksysguard
+milou
+oxygen
+oxygen-sounds
+plasma-browser-integration
+plasma-desktop
+plasma-disks
+plasma-integration
+plasma-nm
+plasma-pa
+plasma-systemmonitor
+plasma-workspace
+plasma-workspace-wallpapers
+polkit-kde-agent
+powerdevil
+sddm-kcm
+systemsettings
 
-# QT
+# apps
+ark
+dolphin
 falkon
-kwrite
-#xpdf
-lxqt-archiver
-breeze-icons
-screengrab
+ffmpegthumbs
+gwenview
+kate
+keditbookmarks
+kfind
+kgpg
+kio-admin
+konsole
+konversation
+kwalletmanager
+okular
+partitionmanager
+vlc
+# network-manager-applet
+
+# branding
+artix-backgrounds
+artix-backgrounds-extra
+artix-icons
+sddm-theme-artix
