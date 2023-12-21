@@ -1,20 +1,20 @@
 mkinitcpio-nfs-utils
 squashfs-tools
-nbd
+#nbd
 
-calamares-branding
+#calamares-branding
 partitionmanager
-
+calamares
 artix-grub-live
-artix-grub-theme
+#artix-grub-theme
 
 virtualbox-guest-utils
 
-broadcom-wl
+#broadcom-wl
 
 intel-ucode
 amd-ucode
-artix-docs
-konversation
+#artix-docs
+#konversation
 
 artix-live-@initsys@

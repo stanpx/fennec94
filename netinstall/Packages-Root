@@ -1,85 +1,16 @@
 # loads by default common/packages-{base,apps,xorg}
 
-# KDE Plasma
-bluedevil
-breeze
-breeze-gtk
-# discover
-drkonqi
-kactivitymanagerd
-kde-cli-tools
-kde-gtk-config
-kdecoration
-kdeplasma-addons
-kgamma5
-khotkeys
-kinfocenter
-kmenuedit
-kscreen
-kscreenlocker
-ksshaskpass
-ksysguard
-kwallet-pam
-kwayland-integration
-kwin
-kwrited
-libkscreen
-libksysguard
-milou
-oxygen
-plasma-browser-integration
-plasma-desktop
-plasma-disks
-plasma-firewall
-plasma-integration
-plasma-nm
-plasma-pa
-plasma-sdk
-plasma-systemmonitor
-plasma-thunderbolt
-plasma-vault
-plasma-workspace
-plasma-workspace-wallpapers
-polkit-kde-agent
-powerdevil
-sddm-kcm
-systemsettings
-xdg-desktop-portal-kde
-breeze-icons
-
-# kde-system
-dolphin
-konqueror
-kcron
-khelpcenter
-kdegraphics-thumbnailers
-kdesdk-thumbnailers
-# ksystemlog
-partitionmanager
-
-# kde-utilities
-ark
-kate
-kcalc
-kdialog
-keditbookmarks
-kfind
-kgpg
-konsole
-ktimer
-kwalletmanager
-kwrite
-markdownpart
-print-manager
-sweeper
-
-# kde-graphics
-gwenview
-okular
-spectacle
-svgpart
+# LXQt
+lxqt
+#libstatgrab
 
 sddm-theme-artix
+network-manager-applet
 
 # QT
 falkon
+kwrite
+#xpdf
+lxqt-archiver
+breeze-icons
+screengrab
