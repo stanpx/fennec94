@@ -19,7 +19,7 @@ from string import Template
 import os, shutil, subprocess, sys
 
 import libcalamares
-from libcalamares.utils import host_env_process_output
+from libcalamares.utils import host_env_process_output, target_env_process_output
 from libcalamares.utils import gettext_path, gettext_languages
 from os.path import join
 
