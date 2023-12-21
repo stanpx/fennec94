@@ -28,6 +28,21 @@
 #     - nano
 #     - grub
 #     - sudo
+- name: "artix-branding"
+  description: "Artix themes, icons, branding"
+  selected: false
+  packages:
+    - artix-branding-base
+    - artix-grub-live
+    - artix-grub-theme
+    - artix-backgrounds
+    - artix-backgrounds-extra
+    - artix-community-presets
+    - artix-dark-theme
+    - artix-desktop-presets
+    - artix-gtk-presets
+    - artix-icons
+    - artix-qt-presets
 
 - name: "Development"
   description: "Development tools"
