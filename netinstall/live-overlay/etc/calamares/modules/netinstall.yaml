@@ -14,20 +14,27 @@
 # Which approach works depends on what you want to offer and how your
 # ISO-image toolchain works.
 
-- name: "Default"
-  description: "Default group"
-  hidden: true
-  selected: true
-  critical: false
-  packages:
-    - elogind-s6
-    - base
-    - linux
-    - nano
+# - name: "Default"
+#   description: "Default group"
+#   hidden: true
+#   selected: true
+#   critical: false
+#   packages:
+#     - elogind-s6
+#     - base
+#     - linux
+#     - nano
+#     - grub
 - name: "Devel"
   description: "Tools for the Artix"
   packages:
     - base-devel
     - artools-pkg
     - artools-iso
+- name: "Utils"
+  description: "Utils"
+  packages:
+    - networkmanager-s6
+    - syslog-ng-s6
+    - cronie-s6
 

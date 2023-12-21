@@ -356,15 +356,18 @@ class PMPacman(PackageManager):
         self.reset_progress()
         self.run_pacman(command, True)
 
+        self.init_keyring()
+        self.populate_keyring()
+
     def remove(self, pkgs):
         self.reset_progress()
         self.run_pacman(["pacman", "-Rs", "--noconfirm"] + pkgs, True)
 
-    # def init_keyring(self):
-    #     target_env_process_output(["pacman-key", "--init"])
-    #
-    # def populate_keyring(self):
-    #     target_env_process_output(["pacman-key", "--populate"] + self.pacman_keyrings)
+    def init_keyring(self):
+        target_env_process_output(["pacman-key", "--init"])
+
+    def populate_keyring(self):
+        target_env_process_output(["pacman-key", "--populate"] + self.pacman_keyrings)
 
 # Collect all the subclasses of PackageManager defined above,
 # and index them based on the backend property of each class.
@@ -489,8 +492,9 @@ def run():
         return None
 
     operations = libcalamares.job.configuration.get("operations", [])
-    if libcalamares.globalstorage.contains("packageOperations"):
-        operations += libcalamares.globalstorage.value("packageOperations")
+    # don't pass packageOperations to netstrap
+    # if libcalamares.globalstorage.contains("packageOperations"):
+    #     operations += libcalamares.globalstorage.value("packageOperations")
 
     mode_packages = None
     total_packages = 0
