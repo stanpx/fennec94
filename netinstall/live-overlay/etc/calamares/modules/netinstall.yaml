@@ -1,1 +1,749 @@
-../common/netinstall.yaml
+# Example configuration with groups and packages, taken from Chakra Linux.
+#
+# SPDX-FileCopyrightText: no
+# SPDX-License-Identifier: CC0-1.0
+#
+# This example is rather limited. See `netinstall.conf` for full documentation
+# on the configuration format. The module configuration file `netinstall.conf`
+# **may** contain the package-list, but that is only useful for static
+# package-lists. If you are updating the package lists or changing the package
+# offerings, an online `netinstall.yaml` is the way to go; or you can put the
+# `netinstall.yaml` on the installation media and modify that, while keeping
+# your Calamares configuration constant.
+#
+# Which approach works depends on what you want to offer and how your
+# ISO-image toolchain works.
+
+# artix: these packages get installed by the netstrap module:
+
+# - name: "Default"
+#   description: "Default group"
+#   hidden: true
+#   selected: true
+#   critical: false
+#   packages:
+#     - base
+#     - elogind-openrc
+#     - linux
+#     - nano
+#     - grub
+#     - sudo
+- name: "artix-branding"
+  description: "Artix themes, icons, branding"
+  selected: false
+  packages:
+    - artix-branding-base
+    - artix-grub-live
+    - artix-grub-theme
+    - artix-backgrounds
+    - artix-backgrounds-extra
+    - artix-community-presets
+    - artix-dark-theme
+    - artix-desktop-presets
+    - artix-gtk-presets
+    - artix-icons
+    - artix-qt-presets
+
+- name: "Kernels"
+  description: "Kernels and modules"
+  selected: false
+  packages:
+    - linux-lts
+    - linux-zen
+    - linux-atm
+    - linux-rt
+    - linux-rt-lts
+    - linux-hardened
+    - acpi_call
+    - bbswitch
+    - broadcom-wl
+    - r8168
+    - tp_smapi
+
+- name: "Development"
+  description: "Development tools"
+  selected: false
+  packages:
+    - base-devel
+    - artools-pkg
+    - artools-iso
+    - artix-rebuild-order
+    - artix-checkupdates
+
+- name: "Utils"
+  description: "System utils"
+  selected: false
+  packages:
+    - audit-openrc
+    - cronie-openrc
+    - cryptsetup-openrc
+    - dhcpcd-openrc
+    - gpm-openrc
+    - hdparm-openrc
+    - iptables-openrc
+    - krb5-openrc
+    - lvm2-openrc
+    - mdadm-openrc
+    - nfs-utils-openrc
+    - openldap-openrc
+    - openssh-openrc
+    - rpcbind-openrc
+    - wpa_supplicant-openrc
+    - incron-openrc
+    - lsb-release
+    - alsa-utils-openrc
+    - apache-openrc
+    - apparmor-openrc
+    - avahi-openrc
+    - bftpd-openrc
+    - bind-openrc
+    - bluez-openrc
+    - brltty-openrc
+    - clamav-openrc
+    - colord-openrc
+    - cups-openrc
+    - cyrus-sasl-openrc
+    - deluge-openrc
+    - dhcp-openrc
+    - dnsmasq-openrc
+    - fuse-openrc
+    - gdm-openrc
+    - git-openrc
+    - gitea-openrc
+    - haveged-openrc
+    - jenkins-openrc
+    - lightdm-openrc
+    - lighttpd-openrc
+    - lirc-openrc
+    - lm_sensors-openrc
+    - mariadb-openrc
+    - metalog-openrc
+    - mpd-openrc
+    - net-snmp-openrc
+    - networkmanager-openrc
+    - nftables-openrc
+    - nginx-openrc
+    - ntp-openrc
+    - nvidia-utils-openrc
+    - openrc-settingsd
+    - openvpn-openrc
+    - php-fpm-openrc
+    - postfix-openrc
+    - postgresql-openrc
+    - power-profiles-daemon-openrc
+    - prometheus-openrc
+    - qemu-guest-agent-openrc
+    - rsync-openrc
+    - samba-openrc
+    - sane-openrc
+    - sddm-openrc
+    - spamassassin-openrc
+    - subversion-openrc
+    - syslog-ng-openrc
+    - transmission-openrc
+    - usbguard-openrc
+    - wireguard-openrc
+    - xdm-openrc
+    - xinetd-openrc
+
+- name: "Firmware"
+  description: "Firmware"
+  selected: false
+  packages:
+    - b43-fwcutter
+    - linux-firmware
+    - linux-firmware-bnx2x
+    - linux-firmware-liquidio
+    - linux-firmware-marvell
+    - linux-firmware-mellanox
+    - linux-firmware-nfp
+    - linux-firmware-qcom
+    - linux-firmware-qlogic
+    - linux-firmware-whence
+    - sof-firmware
+    - alsa-firmware
+    - linux-firmware-bnx2x-xz
+    - linux-firmware-liquidio-xz
+    - linux-firmware-marvell-xz
+    - linux-firmware-mellanox-xz
+    - linux-firmware-nfp-xz
+    - linux-firmware-qcom-xz
+    - linux-firmware-qlogic-xz
+    - linux-firmware-whence-xz
+    - linux-firmware-xz
+
+- name: "Xorg"
+  description: "Xorg and Wayland"
+  selected: false
+  subgroups:
+    - name: "Xorg"
+      description: "Xorg"
+      packages:
+        - xf86-video-vesa
+        - xorg-bdftopcf
+        - xorg-font-util
+        - xorg-fonts-100dpi
+        - xorg-fonts-75dpi
+        - xorg-fonts-encodings
+        - xorg-iceauth
+        - xorg-mkfontscale
+        - xorg-server
+        - xorg-server-common
+        - xorg-server-devel
+        - xorg-server-xephyr
+        - xorg-server-xnest
+        - xorg-server-xvfb
+        - xorg-sessreg
+        - xorg-setxkbmap
+        - xorg-xauth
+        - xorg-xcursorgen
+        - xorg-xdpyinfo
+        - xorg-xev
+        - xorg-xhost
+        - xorg-xinput
+        - xorg-xkbcomp
+        - xorg-xkill
+        - xorg-xmodmap
+        - xorg-xprop
+        - xorg-xrandr
+        - xorg-xrdb
+        - xorg-xrefresh
+        - xorg-xset
+        - xorg-xsetroot
+        - xorg-xwayland
+        - xorg-xwininfo
+    - name: "Xorg-drivers"
+      description: "Xorg drivers"
+      packages:
+        - xf86-input-evdev
+        - xf86-input-libinput
+        - xf86-input-synaptics
+        - xf86-input-vmmouse
+        - xf86-video-amdgpu
+        - xf86-video-ati
+        - xf86-video-dummy
+        - xf86-video-fbdev
+        - xf86-video-intel
+        - xf86-video-nouveau
+        - xf86-video-openchrome
+        - xf86-video-vesa
+        - xf86-video-vmware
+        - xf86-video-voodoo
+    - name: "Xorg-fonts"
+      description: "Xorg fonts"
+      packages:
+        - xorg-font-util
+        - xorg-fonts-encodings
+
+- name: "Lxqt"
+  description: "Lxqt desktop"
+  selected: false
+  packages:
+    - lximage-qt
+    - lxqt-about
+    - lxqt-admin
+    - lxqt-archiver
+    - lxqt-config
+    - lxqt-globalkeys
+    - lxqt-notificationd
+    - lxqt-openssh-askpass
+    - lxqt-panel
+    - lxqt-policykit
+    - lxqt-powermanagement
+    - lxqt-qtplugin
+    - lxqt-runner
+    - lxqt-session
+    - lxqt-sudo
+    - lxqt-themes
+    - obconf-qt
+    - openbox
+    - pavucontrol-qt
+    - pcmanfm-qt
+    - qterminal
+    - screengrab
+    - xdg-desktop-portal-lxqt
+
+- name: "Plasma"
+  description: "Plasma desktop"
+  selected: false
+  packages:
+    - bluedevil
+    - breeze
+    - breeze-gtk
+    - breeze-plymouth
+    - discover
+    - drkonqi
+    - flatpak-kcm
+    - kactivitymanagerd
+    - kde-cli-tools
+    - kde-gtk-config
+    - kdecoration
+    - kdeplasma-addons
+    - kgamma
+    - khotkeys
+    - kinfocenter
+    - kmenuedit
+    - kpipewire
+    - kscreen
+    - kscreenlocker
+    - ksshaskpass
+    - ksystemstats
+    - kwallet-pam
+    - kwayland-integration
+    - kwin
+    - kwrited
+    - layer-shell-qt
+    - libkscreen
+    - libksysguard
+    - milou
+    - oxygen
+    - oxygen-sounds
+    - plasma-browser-integration
+    - plasma-desktop
+    - plasma-disks
+    - plasma-firewall
+    - plasma-integration
+    - plasma-nm
+    - plasma-pa
+    - plasma-sdk
+    - plasma-systemmonitor
+    - plasma-thunderbolt
+    - plasma-vault
+    - plasma-welcome
+    - plasma-workspace
+    - plasma-workspace-wallpapers
+    - plymouth-kcm
+    - polkit-kde-agent
+    - powerdevil
+    - sddm-kcm
+    - systemsettings
+    - xdg-desktop-portal-kde
+
+- name: "kde-applications"
+  description: "KDE applications"
+  selected: false
+  subgroups:
+    - name: "kde-accessibility"
+      description: "KDE accessibility"
+      packages:
+        - kmag
+        - kmousetool
+        - kmouth
+        - kontrast
+    - name: "kde-education"
+      description: "KDE education"
+      packages:
+        - artikulate
+        - blinken
+        - cantor
+        - kalgebra
+        - kalzium
+        - kanagram
+        - kbruch
+        - kgeography
+        - khangman
+        - kig
+        - kiten
+        - klettres
+        - kmplot
+        - ktouch
+        - kturtle
+        - kwordquiz
+        - marble
+        - minuet
+        - parley
+        - rocs
+        - step
+    - name: "kde-games"
+      description: "KDE games"
+      packages:
+        - bomber
+        - bovo
+        - granatier
+        - kajongg
+        - kapman
+        - katomic
+        - kblackbox
+        - kblocks
+        - kbounce
+        - kbreakout
+        - kdiamond
+        - kfourinline
+        - kgoldrunner
+        - kigo
+        - killbots
+        - kiriki
+        - kjumpingcube
+        - klickety
+        - klines
+        - kmahjongg
+        - kmines
+        - knavalbattle
+        - knetwalk
+        - knights
+        - kolf
+        - kollision
+        - konquest
+        - kpat
+        - kreversi
+        - kshisen
+        - ksirk
+        - ksnakeduel
+        - kspaceduel
+        - ksquares
+        - ksudoku
+        - ktuberling
+        - kubrick
+        - lskat
+        - palapeli
+        - picmi
+    - name: "kde-graphics"
+      description: "KDE graphics"
+      packages:
+        - arianna
+        - colord-kde
+        - gwenview
+        - kamera
+        - kcolorchooser
+        - kdegraphics-thumbnailers
+        - kimagemapeditor
+        - koko
+        - kolourpaint
+        - kruler
+        - okular
+        - skanlite
+        - spectacle
+        - svgpart
+    - name: "kde-multimedia"
+      description: "KDE multimedia"
+      packages:
+        - audiocd-kio
+        - audiotube
+        - dragon
+        - elisa
+        - ffmpegthumbs
+        - juk
+        - k3b
+        - kamoso
+        - kasts
+        - kdenlive
+        - kmix
+        - kwave
+        - plasmatube
+    - name: "kde-network"
+      description: "KDE network"
+      packages:
+        - alligator
+        - angelfish
+        - falkon
+        - kdeconnect
+        - kdenetwork-filesharing
+        - kget
+        - kio-extras
+        - kio-gdrive
+        - kio-zeroconf
+        - konqueror
+        - konversation
+        - kopete
+        - krdc
+        - krfb
+        - ktorrent
+        - neochat
+        - signon-kwallet-extension
+        - tokodon
+    - name: "kde-pim"
+      description: "KDE pim"
+      packages:
+        - akonadi-calendar-tools
+        - akonadi-import-wizard
+        - akonadiconsole
+        - akregator
+        - grantlee-editor
+        - itinerary
+        - kaddressbook
+        - kalarm
+        - kdepim-addons
+        - kleopatra
+        - kmail
+        - kmail-account-wizard
+        - knotes
+        - kontact
+        - korganizer
+        - mbox-importer
+        - merkuro
+        - pim-data-exporter
+        - pim-sieve-editor
+        - zanshin
+    - name: "kdesdk"
+      description: "KDE sdk"
+      packages:
+        - cervisia
+        - dolphin-plugins
+        - kapptemplate
+        - kcachegrind
+        - kde-dev-scripts
+        - kde-dev-utils
+        - kdesdk-kio
+        - kdesdk-thumbnailers
+        - kirigami-gallery
+        - kompare
+        - lokalize
+        - poxml
+        - umbrello
+    - name: "kde-system"
+      description: "KDE system"
+      packages:
+        - dolphin
+        - kcron
+        - kde-inotify-survey
+        - khelpcenter
+        - kio-admin
+        - ksystemlog
+        - partitionmanager
+    - name: "kde-utilities"
+      description: "KDE utilities"
+      packages:
+        - ark
+        - filelight
+        - kalk
+        - kate
+        - kbackup
+        - kcalc
+        - kcharselect
+        - kdebugsettings
+        - kdf
+        - kdialog
+        - keditbookmarks
+        - keysmith
+        - kfind
+        - kgpg
+        - kongress
+        - konsole
+        - krecorder
+        - kteatime
+        - ktimer
+        - ktrip
+        - kwalletmanager
+        - kweather
+        - markdownpart
+        - print-manager
+        - skanpage
+        - sweeper
+        - telly-skout
+        - yakuake
+
+- name: "xfce"
+  description: "XFCE"
+  selected: false
+  subgroups:
+    - name: "xfce4"
+      description: "XFCE desktop"
+      packages:
+        - exo
+        - garcon
+        - thunar
+        - thunar-volman
+        - tumbler
+        - xfce4-appfinder
+        - xfce4-panel
+        - xfce4-power-manager
+        - xfce4-session
+        - xfce4-settings
+        - xfce4-terminal
+        - xfconf
+        - xfdesktop
+        - xfwm4
+        - xfwm4-themes
+    - name: "xfce4-goodies"
+      description: "XFCE goodies"
+      packages:
+        - mousepad
+        - parole
+        - ristretto
+        - thunar-archive-plugin
+        - thunar-media-tags-plugin
+        - xfburn
+        - xfce4-artwork
+        - xfce4-battery-plugin
+        - xfce4-clipman-plugin
+        - xfce4-cpufreq-plugin
+        - xfce4-cpugraph-plugin
+        - xfce4-dict
+        - xfce4-diskperf-plugin
+        - xfce4-eyes-plugin
+        - xfce4-fsguard-plugin
+        - xfce4-genmon-plugin
+        - xfce4-mailwatch-plugin
+        - xfce4-mount-plugin
+        - xfce4-mpc-plugin
+        - xfce4-netload-plugin
+        - xfce4-notes-plugin
+        - xfce4-notifyd
+        - xfce4-pulseaudio-plugin
+        - xfce4-screensaver
+        - xfce4-screenshooter
+        - xfce4-sensors-plugin
+        - xfce4-smartbookmark-plugin
+        - xfce4-systemload-plugin
+        - xfce4-taskmanager
+        - xfce4-time-out-plugin
+        - xfce4-timer-plugin
+        - xfce4-verve-plugin
+        - xfce4-wavelan-plugin
+        - xfce4-weather-plugin
+        - xfce4-whiskermenu-plugin
+        - xfce4-xkb-plugin
+
+- name: "mate"
+  description: "Mate"
+  selected: false
+  subgroups:
+    - name: "mate"
+      description: "Mate desktop"
+      packages:
+        - caja
+        - marco
+        - mate-backgrounds
+        - mate-control-center
+        - mate-desktop
+        - mate-icon-theme
+        - mate-menus
+        - mate-notification-daemon
+        - mate-panel
+        - mate-polkit
+        - mate-session-manager
+        - mate-settings-daemon
+        - mate-themes
+        - mate-user-guide
+    - name: "mate-extra"
+      description: "Mate extra"
+      packages:
+        - atril
+        - caja-image-converter
+        - caja-open-terminal
+        - caja-sendto
+        - caja-share
+        - caja-wallpaper
+        - caja-xattr-tags
+        - engrampa
+        - eom
+        - mate-applets
+        - mate-calc
+        - mate-icon-theme-faenza
+        - mate-media
+        - mate-netbook
+        - mate-power-manager
+        - mate-screensaver
+        - mate-sensors-applet
+        - mate-system-monitor
+        - mate-terminal
+        - mate-user-share
+        - mate-utils
+        - mozo
+        - pluma
+
+- name: "gnome"
+  description: "Gnome"
+  selected: false
+  subgroups:
+    - name: "gnome"
+      description: "Gnome desktop"
+      packages:
+        - baobab
+        - epiphany
+        - evince
+        - gdm
+        - gnome-backgrounds
+        - gnome-calculator
+        - gnome-calendar
+        - gnome-characters
+        - gnome-clocks
+        - gnome-color-manager
+        - gnome-connections
+        - gnome-contacts
+        - gnome-control-center
+        - gnome-disk-utility
+        - gnome-font-viewer
+        - gnome-keyring
+        - gnome-maps
+        - gnome-menus
+        - gnome-music
+        - gnome-remote-desktop
+        - gnome-session
+        - gnome-settings-daemon
+        - gnome-shell
+        - gnome-shell-extensions
+        - gnome-software
+        - gnome-system-monitor
+        - gnome-user-docs
+        - gnome-user-share
+        - gnome-video-effects
+        - gnome-weather
+        - grilo-plugins
+        - gvfs
+        - gvfs-afc
+        - gvfs-goa
+        - gvfs-google
+        - gvfs-gphoto2
+        - gvfs-mtp
+        - gvfs-nfs
+        - gvfs-smb
+        - malcontent
+        - nautilus
+        - orca
+        - rygel
+        - simple-scan
+        - sushi
+        - tecla
+        - totem
+        - tracker3-miners
+        - xdg-desktop-portal-gnome
+        - xdg-user-dirs-gtk
+        - yelp
+    - name: "gnome-extra"
+      description: "Gnome extra"
+      packages:
+        - accerciser
+        - cheese
+        - d-spy
+        - dconf-editor
+        - devhelp
+        - endeavour
+        - eog
+        - evolution
+        - file-roller
+        - five-or-more
+        - four-in-a-row
+        - geary
+        - gedit
+        - ghex
+        - glade
+        - gnome-boxes
+        - gnome-builder
+        - gnome-chess
+        - gnome-devel-docs
+        - gnome-games
+        - gnome-klotski
+        - gnome-mahjongg
+        - gnome-mines
+        - gnome-multi-writer
+        - gnome-nibbles
+        - gnome-photos
+        - gnome-recipes
+        - gnome-robots
+        - gnome-sound-recorder
+        - gnome-sudoku
+        - gnome-taquin
+        - gnome-terminal
+        - gnome-tetravex
+        - gnome-tweaks
+        - hitori
+        - iagno
+        - lightsoff
+        - polari
+        - quadrapassel
+        - seahorse
+        - swell-foop
+        - sysprof
+        - tali
+
