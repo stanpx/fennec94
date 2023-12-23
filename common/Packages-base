@@ -2,8 +2,6 @@
 base
 intel-ucode
 amd-ucode
-artix-grub-theme
-artix-branding-base
 
 elogind-@initsys@
 acpi

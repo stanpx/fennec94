@@ -1,5 +1,6 @@
 # loads by default common/packages-{base,apps,xorg}
 
+# minimal plasma
 bluedevil
 breeze
 breeze-gtk
@@ -60,8 +61,10 @@ okular
 partitionmanager
 vlc
 
-# branding
+# branding & style
 artix-icons
 artix-wallpapers
 artix-netinstall-presets
 artix-breeze-sddm
+artix-grub-theme
+artix-branding-base

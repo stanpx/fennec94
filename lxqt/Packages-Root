@@ -14,3 +14,21 @@ xpdf
 lxqt-archiver
 breeze-icons
 screengrab
+
+artix-grub-theme
+artix-branding-base
+
+# DE branding
+artix-gtk-presets
+artix-qt-presets
+xcursor-premium
+
+# Common DE packages
+mpv
+tumbler
+ffmpegthumbs
+raw-thumbnailer
+webp-pixbuf-loader
+# qt5-imageformats
+gvfs-mtp
+scrot

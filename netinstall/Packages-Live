@@ -3,7 +3,6 @@ mkinitcpio-nfs-utils
 calamares-branding
 
 artix-grub-live
-artix-grub-theme
 
 virtualbox-guest-utils
 broadcom-wl
