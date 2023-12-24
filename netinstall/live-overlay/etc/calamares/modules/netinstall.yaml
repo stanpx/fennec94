@@ -33,7 +33,6 @@
   selected: false
   packages:
     - artix-branding-base
-    - artix-grub-live
     - artix-grub-theme
     - artix-backgrounds
     - artix-backgrounds-extra
@@ -43,6 +42,8 @@
     - artix-gtk-presets
     - artix-icons
     - artix-qt-presets
+    - artix-wallpapers
+    - artix-breeze-sddm
 
 - name: "Kernels"
   description: "Kernels and modules"
