@@ -10,8 +10,8 @@
     - grub
     - sudo
 
-- name: "Kernels"
-  description: "Kernels and modules"
+- name: "Kernel"
+  description: "Kernel and modules"
   selected: false
   packages:
     - acpi_call
@@ -38,325 +38,240 @@
     - linux-firmware-whence
     - sof-firmware
     - alsa-firmware
-    # - linux-firmware-bnx2x-xz
-    # - linux-firmware-liquidio-xz
-    # - linux-firmware-marvell-xz
-    # - linux-firmware-mellanox-xz
-    # - linux-firmware-nfp-xz
-    # - linux-firmware-qcom-xz
-    # - linux-firmware-qlogic-xz
-    # - linux-firmware-whence-xz
-    # - linux-firmware-xz
 
-- name: "Utils"
-  description: "System utils"
+- name: "Utilities"
+  description: "System Utilities"
   selected: true
   packages:
     - lsb-release
     - nano
+    - vi
 
-- name: "artix-branding"
+- name: "Style"
   description: "Artix themes, icons, branding"
   selected: false
   packages:
-    - artix-grub-theme
-    - artix-backgrounds
-    - artix-backgrounds-extra
-    - artix-dark-theme
     - artix-icons
     - artix-wallpapers
     - artix-breeze-sddm
     - artix-plasma-splash
+    - artix-netinstall-presets
 
-
-
-# - name: "Development"
-#   description: "Development tools"
-#   selected: false
-#   packages:
-#     - base-devel
-#     - artools-pkg
-#     - artools-iso
-#     - artix-rebuild-order
-#     - artix-checkupdates
-
-# - name: "Xorg"
-#   description: "Xorg and Wayland"
-#   selected: false
-#   subgroups:
-#     - name: "Xorg"
-#       description: "Xorg"
-#       packages:
-#         - xf86-video-vesa
-#         - xorg-bdftopcf
-#         - xorg-font-util
-#         - xorg-fonts-100dpi
-#         - xorg-fonts-75dpi
-#         - xorg-fonts-encodings
-#         - xorg-iceauth
-#         - xorg-mkfontscale
-#         - xorg-server
-#         - xorg-server-common
-#         - xorg-server-devel
-#         - xorg-server-xephyr
-#         - xorg-server-xnest
-#         - xorg-server-xvfb
-#         - xorg-sessreg
-#         - xorg-setxkbmap
-#         - xorg-xauth
-#         - xorg-xcursorgen
-#         - xorg-xdpyinfo
-#         - xorg-xev
-#         - xorg-xhost
-#         - xorg-xinput
-#         - xorg-xkbcomp
-#         - xorg-xkill
-#         - xorg-xmodmap
-#         - xorg-xprop
-#         - xorg-xrandr
-#         - xorg-xrdb
-#         - xorg-xrefresh
-#         - xorg-xset
-#         - xorg-xsetroot
-#         - xorg-xwayland
-#         - xorg-xwininfo
-- name: "Xorg-drivers"
-  description: "Xorg drivers"
-  selected: false
-  packages:
-    - xf86-input-evdev
-    - xf86-input-libinput
-    - xf86-input-synaptics
-    - xf86-input-vmmouse
-    - xf86-video-amdgpu
-    - xf86-video-ati
-    - xf86-video-dummy
-    - xf86-video-fbdev
-    - xf86-video-intel
-    - xf86-video-nouveau
-    - xf86-video-openchrome
-    - xf86-video-vesa
-    - xf86-video-vmware
-    - xf86-video-voodoo
-#     - name: "Xorg-fonts"
-#       description: "Xorg fonts"
-#       packages:
-#         - xorg-font-util
-#         - xorg-fonts-encodings
-#
-# # - name: "Displaymanagers"
-# #   description: "Displaymanagers"
-# #   selected: false
-# #   packages:
-# #     - gdm-dinit
-# #     - lightdm-dinit
-# #     - sddm-dinit
-# #     - xdm-dinit
-#
-- name: "Lxqt"
-  description: "Lxqt desktop"
-  selected: false
-  packages:
-    - lximage-qt
-    - lxqt-about
-    - lxqt-admin
-    - lxqt-archiver
-    - lxqt-config
-    - lxqt-globalkeys
-    - lxqt-notificationd
-    - lxqt-openssh-askpass
-    - lxqt-panel
-    - lxqt-policykit
-    - lxqt-powermanagement
-    - lxqt-qtplugin
-    - lxqt-runner
-    - lxqt-session
-    - lxqt-sudo
-    - lxqt-themes
-    - obconf-qt
-    - openbox
-    - pavucontrol-qt
-    - pcmanfm-qt
-    - qterminal
-    - screengrab
-    - xdg-desktop-portal-lxqt
-#
-- name: "Plasma"
-  description: "Plasma desktop"
-  selected: false
-  packages:
-    - bluedevil
-    - breeze
-    - breeze-gtk
-    - breeze-plymouth
-    - discover
-    - drkonqi
-    - flatpak-kcm
-    - kactivitymanagerd
-    - kde-cli-tools
-    - kde-gtk-config
-    - kdecoration
-    - kdeplasma-addons
-    - kgamma
-    - khotkeys
-    - kinfocenter
-    - kmenuedit
-    - kpipewire
-    - kscreen
-    - kscreenlocker
-    - ksshaskpass
-    - ksystemstats
-    - kwallet-pam
-    - kwayland-integration
-    - kwin
-    - kwrited
-    - layer-shell-qt
-    - libkscreen
-    - libksysguard
-    - milou
-    - oxygen
-    - oxygen-sounds
-    - plasma-browser-integration
-    - plasma-desktop
-    - plasma-disks
-    - plasma-firewall
-    - plasma-integration
-    - plasma-nm
-    - plasma-pa
-    - plasma-sdk
-    - plasma-systemmonitor
-    - plasma-thunderbolt
-    - plasma-vault
-    - plasma-welcome
-    - plasma-workspace
-    - plasma-workspace-wallpapers
-    - plymouth-kcm
-    - polkit-kde-agent
-    - powerdevil
-    - sddm-kcm
-    - systemsettings
-    - xdg-desktop-portal-kde
-#     - sddm-dinit
-#
-- name: "kde-applications"
-  description: "KDE applications"
+- name: "Desktop"
+  description: "Desktop"
   selected: false
   subgroups:
-#     - name: "kde-accessibility"
-#       description: "KDE accessibility"
-#       packages:
-#         - kmag
-#         - kmousetool
-#         - kmouth
-#         - kontrast
-    - name: "kde-graphics"
-      description: "KDE graphics"
+    - name: "Input"
+      description: "Input drivers"
       packages:
-        # - arianna
-        # - colord-kde
-        - gwenview
-        # - kamera
-        # - kcolorchooser
-        # - kdegraphics-thumbnailers
-        # - kimagemapeditor
-        # - koko
-        # - kolourpaint
-        # - kruler
-        - okular
-        # - skanlite
-        - spectacle
-        # - svgpart
-#     - name: "kde-multimedia"
-#       description: "KDE multimedia"
-#       packages:
-#         - audiocd-kio
-#         - audiotube
-#         - dragon
-#         - elisa
-#         - ffmpegthumbs
-#         - juk
-#         - k3b
-#         - kamoso
-#         - kasts
-#         - kdenlive
-#         - kmix
-#         - kwave
-#         - plasmatube
-    - name: "kde-network"
-      description: "KDE network"
+        - xf86-input-evdev
+        - xf86-input-libinput
+        - xf86-input-synaptics
+        - xf86-input-vmmouse
+    - name: "Video"
+      description: "Video drivers"
       packages:
-        # - alligator
-        # - angelfish
-        - falkon
-        - kdeconnect
-        - kdenetwork-filesharing
-        - kget
-        # - kio-extras
-        # - kio-gdrive
-        # - kio-zeroconf
-        # - konqueror
-        - konversation
-        # - kopete
-        # - krdc
-        # - krfb
-        # - ktorrent
-        # - neochat
-        # - signon-kwallet-extension
-        # - tokodon
-#     - name: "kdesdk"
-#       description: "KDE sdk"
-#       packages:
-#         - cervisia
-#         - dolphin-plugins
-#         - kapptemplate
-#         - kcachegrind
-#         - kde-dev-scripts
-#         - kde-dev-utils
-#         - kdesdk-kio
-#         - kdesdk-thumbnailers
-#         - kirigami-gallery
-#         - kompare
-#         - lokalize
-#         - poxml
-#         - umbrello
-    - name: "kde-system"
-      description: "KDE system"
+        - xf86-video-amdgpu
+        - xf86-video-ati
+        - xf86-video-dummy
+        - xf86-video-fbdev
+        - xf86-video-intel
+        - xf86-video-nouveau
+        - xf86-video-openchrome
+        - xf86-video-vesa
+        - xf86-video-vmware
+        - xf86-video-voodoo
+    - name: "Fonts"
+      description: "Xorg fonts"
       packages:
-        - dolphin
-        - kcron
-        # - kde-inotify-survey
-        - khelpcenter
-        - kio-admin
-        - ksystemlog
-        - partitionmanager
-    - name: "kde-utilities"
-      description: "KDE utilities"
+        - xorg-font-util
+        - xorg-fonts-encodings
+    - name: "Lxqt"
+      description: "Lxqt desktop"
+      selected: false
       packages:
-        - ark
-        # - filelight
-        # - kalk
-        - kate
-        # - kbackup
-        # - kcalc
-        - kcharselect
-        - kdebugsettings
-        # - kdf
-        - kdialog
-        - keditbookmarks
-        # - keysmith
-        - kfind
-        - kgpg
-        # - kongress
-        - konsole
-        # - krecorder
-        # - kteatime
-        # - ktimer
-        # - ktrip
-        - kwalletmanager
-        # - kweather
-        # - markdownpart
-        - print-manager
-        # - skanpage
-        # - sweeper
-        # - telly-skout
-        # - yakuake
+        - lximage-qt
+        - lxqt-about
+        - lxqt-admin
+        - lxqt-archiver
+        - lxqt-config
+        - lxqt-globalkeys
+        - lxqt-notificationd
+        - lxqt-openssh-askpass
+        - lxqt-panel
+        - lxqt-policykit
+        - lxqt-powermanagement
+        - lxqt-qtplugin
+        - lxqt-runner
+        - lxqt-session
+        - lxqt-sudo
+        - lxqt-themes
+        - obconf-qt
+        - openbox
+        - pavucontrol-qt
+        - pcmanfm-qt
+        - qterminal
+        - screengrab
+        - xdg-desktop-portal-lxqt
+    - name: "Plasma"
+      description: "Plasma desktop"
+      selected: false
+      packages:
+        - bluedevil
+        - breeze
+        - breeze-gtk
+        - breeze-plymouth
+        - discover
+        - drkonqi
+        - flatpak-kcm
+        - kactivitymanagerd
+        - kde-cli-tools
+        - kde-gtk-config
+        - kdecoration
+        - kdeplasma-addons
+        - kgamma
+        - khotkeys
+        - kinfocenter
+        - kmenuedit
+        - kpipewire
+        - kscreen
+        - kscreenlocker
+        - ksshaskpass
+        - ksystemstats
+        - kwallet-pam
+        - kwayland-integration
+        - kwin
+        - kwrited
+        - layer-shell-qt
+        - libkscreen
+        - libksysguard
+        - milou
+        - oxygen
+        - oxygen-sounds
+        - plasma-browser-integration
+        - plasma-desktop
+        - plasma-disks
+        - plasma-firewall
+        - plasma-integration
+        - plasma-nm
+        - plasma-pa
+        - plasma-sdk
+        - plasma-systemmonitor
+        - plasma-thunderbolt
+        - plasma-vault
+        - plasma-welcome
+        - plasma-workspace
+        - plasma-workspace-wallpapers
+        - plymouth-kcm
+        - polkit-kde-agent
+        - powerdevil
+        - sddm-kcm
+        - systemsettings
+        - xdg-desktop-portal-kde
+
+    - name: "kde-applications"
+      description: "KDE applications"
+      selected: false
+      subgroups:
+    #     - name: "kde-accessibility"
+    #       description: "KDE accessibility"
+    #       packages:
+    #         - kmag
+    #         - kmousetool
+    #         - kmouth
+    #         - kontrast
+        - name: "kde-graphics"
+          description: "KDE graphics"
+          packages:
+            # - arianna
+            # - colord-kde
+            - gwenview
+            # - kamera
+            # - kcolorchooser
+            # - kdegraphics-thumbnailers
+            # - kimagemapeditor
+            # - koko
+            # - kolourpaint
+            # - kruler
+            - okular
+            # - skanlite
+            - spectacle
+            # - svgpart
+    #     - name: "kde-multimedia"
+    #       description: "KDE multimedia"
+    #       packages:
+    #         - audiocd-kio
+    #         - audiotube
+    #         - dragon
+    #         - elisa
+    #         - ffmpegthumbs
+    #         - juk
+    #         - k3b
+    #         - kamoso
+    #         - kasts
+    #         - kdenlive
+    #         - kmix
+    #         - kwave
+    #         - plasmatube
+        - name: "kde-network"
+          description: "KDE network"
+          packages:
+            # - alligator
+            # - angelfish
+            - falkon
+            - kdeconnect
+            - kdenetwork-filesharing
+            - kget
+            # - kio-extras
+            # - kio-gdrive
+            # - kio-zeroconf
+            # - konqueror
+            - konversation
+            # - kopete
+            - krdc
+            - krfb
+            # - ktorrent
+            # - neochat
+            # - signon-kwallet-extension
+            # - tokodon
+        - name: "kde-system"
+          description: "KDE system"
+          packages:
+            - dolphin
+            - kcron
+            # - kde-inotify-survey
+            - khelpcenter
+            - kio-admin
+            - ksystemlog
+            - partitionmanager
+        - name: "kde-utilities"
+          description: "KDE utilities"
+          packages:
+            - ark
+            # - filelight
+            # - kalk
+            - kate
+            # - kbackup
+            # - kcalc
+            - kcharselect
+            - kdebugsettings
+            # - kdf
+            - kdialog
+            - keditbookmarks
+            # - keysmith
+            - kfind
+            - kgpg
+            # - kongress
+            - konsole
+            # - krecorder
+            # - kteatime
+            # - ktimer
+            # - ktrip
+            - kwalletmanager
+            # - kweather
+            # - markdownpart
+            - print-manager
+            # - skanpage
+            # - sweeper
+            # - telly-skout
+            # - yakuake
