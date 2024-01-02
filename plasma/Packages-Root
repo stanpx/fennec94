@@ -1,10 +1,9 @@
 # loads by default common/packages-{base,apps,xorg}
 
-# KDE Plasma
+# minimal plasma
 bluedevil
 breeze
 breeze-gtk
-# discover
 drkonqi
 kactivitymanagerd
 kde-cli-tools
@@ -15,89 +14,58 @@ kgamma
 khotkeys
 kinfocenter
 kmenuedit
+kpipewire
 kscreen
 kscreenlocker
 ksshaskpass
-ksysguard
+ksystemstats
 kwallet-pam
 kwayland-integration
 kwin
 kwrited
+layer-shell-qt
 libkscreen
 libksysguard
 milou
 oxygen
+oxygen-sounds
 plasma-browser-integration
 plasma-desktop
 plasma-disks
-plasma-firewall
 plasma-integration
 plasma-nm
 plasma-pa
-plasma-sdk
 plasma-systemmonitor
-plasma-thunderbolt
-plasma-vault
 plasma-workspace
 plasma-workspace-wallpapers
 polkit-kde-agent
 powerdevil
 sddm-kcm
 systemsettings
-xdg-desktop-portal-kde
-breeze-icons
 
-# kde-system
-dolphin
-konqueror
-kcron
-khelpcenter
-kdegraphics-thumbnailers
-kdesdk-thumbnailers
-# ksystemlog
-partitionmanager
-
-# kde-utilities
+# apps
 ark
+dolphin
+falkon
+ffmpegthumbs
+gwenview
 kate
-kcalc
-kdialog
 keditbookmarks
 kfind
 kgpg
+kio-admin
 konsole
-ktimer
+konversation
 kwalletmanager
-kwrite
-markdownpart
-print-manager
-sweeper
-
-# kde-graphics
-gwenview
 okular
-spectacle
-svgpart
+partitionmanager
+vlc
 
-sddm-theme-artix
-
-# QT
-falkon
-
+# branding & style
+artix-icons
+artix-wallpapers
+artix-netinstall-presets
+artix-breeze-sddm
 artix-grub-theme
 artix-branding-base
-
-# DE branding
-artix-gtk-presets
-artix-qt-presets
-xcursor-premium
-
-# Common DE packages
-mpv
-tumbler
-ffmpegthumbs
-raw-thumbnailer
-webp-pixbuf-loader
-# qt5-imageformats
-gvfs-mtp
-scrot
+artix-plasma-splash
