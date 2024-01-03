@@ -3,12 +3,12 @@
 The Artix ISO profiles.
 
 
-The profiles are designated base, minimal and community.
+The profiles are designated base, netinstall, minimal plasma.
 
 Base only offers a bare minimum system, installable from the CLI. For advanced users.
 
-Minimal profiles (come with a basic DE (LXDE, LXQt, Cinnamon and MATE), slightly preconfigured. The graphics installer of choice is Calamares. For knowledgeable users.
+Minimal plasma profile (comes with a basic DE, slightly preconfigured. The graphical installer of choice is Calamares. For knowledgeable users.
 
-The community profiles come in two flavours, GTK (with MATE and LXDE), and QT (with Plasma and LXQt). They are fully preconfigured and contain many applications for everyday use. Ideal for average or novice users or people that just want a well-endowed live ISO for setting up an out-of-the-box working OS.
+Netinstall profile has the same minimal plasma live DE, but the calamares installer is configured in pure online netinstall mode and has almost every package selectable, including the init system to install. Everything is downloaded instead of the offline unpack mode, including the init system to install. Full customization of the target system.
 
-Common settings among all minimal profiles are stored in ''common''.
+Common settings among all profiles are stored in ''common''.

@@ -1,1 +1,0 @@
-../../../../../../community/root-overlay/etc/skel/.config/autostart/hide-other-icons.sh
