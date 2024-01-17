@@ -1,1 +1,1 @@
-../../../base/root-overlay/etc/pam.d
+../../../common/root-overlay/etc/pam.d

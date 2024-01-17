@@ -7,7 +7,7 @@ elogind-@initsys@
 acpi
 acpid-@initsys@
 alsa-firmware
-alsa-utils-@initsys@
+# alsa-utils-@initsys@
 avahi-@initsys@
 b43-fwcutter
 bluez-@initsys@

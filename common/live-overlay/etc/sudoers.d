@@ -1,1 +1,1 @@
-../../../base/root-overlay/etc/sudoers.d
+../../../common/root-overlay/etc/sudoers.d
