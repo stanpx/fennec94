@@ -26,6 +26,7 @@ efibootmgr
 exfat-utils
 f2fs-tools
 grub
+artix-grub-theme
 haveged-@initsys@
 inetutils
 iptables
