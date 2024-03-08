@@ -117,57 +117,66 @@
       description: "Plasma desktop"
       selected: false
       packages:
-        - bluedevil
-        - breeze
-        - breeze-gtk
         - breeze-plymouth
         - discover
         - drkonqi
         - flatpak-kcm
         - kactivitymanagerd
         - kde-cli-tools
-        - kde-gtk-config
         - kdecoration
-        - kdeplasma-addons
+        - breeze
+        - breeze-gtk
+        - kde-gtk-config
         - kgamma
-        - khotkeys
-        - kinfocenter
+        - kglobalacceld
         - kmenuedit
         - kpipewire
-        - kscreen
-        - kscreenlocker
         - ksshaskpass
-        - ksystemstats
         - kwallet-pam
+        - kwayland
         - kwayland-integration
-        - kwin
         - kwrited
         - layer-shell-qt
         - libkscreen
         - libksysguard
-        - milou
-        - oxygen
+        - ksystemstats
+        - ocean-sound-theme
         - oxygen-sounds
-        - plasma-browser-integration
-        - plasma-desktop
-        - plasma-disks
+        - plasma5support
+        - plasma-activities
+        - libplasma
+        - oxygen
+        - milou
+        - kscreenlocker
+        - kscreen
+        - bluedevil
+        - kwin
+        - plasma-activities-stats
         - plasma-firewall
-        - plasma-integration
-        - plasma-nm
-        - plasma-pa
         - plasma-sdk
         - plasma-systemmonitor
         - plasma-thunderbolt
-        - plasma-vault
-        - plasma-welcome
-        - plasma-workspace
         - plasma-workspace-wallpapers
         - plymouth-kcm
         - polkit-kde-agent
-        - powerdevil
+        - print-manager
+        - qqc2-breeze-style
         - sddm-kcm
         - systemsettings
+        - kinfocenter
+        - plasma-disks
+        - wacomtablet
         - xdg-desktop-portal-kde
+        - plasma-integration
+        - plasma-workspace
+        - powerdevil
+        - plasma-vault
+        - plasma-pa
+        - plasma-nm
+        - plasma-welcome
+        - plasma-desktop
+        - plasma-browser-integration
+        - kdeplasma-addons
 
     - name: "kde-applications"
       description: "KDE applications"
