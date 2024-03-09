@@ -15,6 +15,7 @@ btrfs-progs
 crda
 cronie-@initsys@
 cryptsetup-@initsys@
+dbus-@initsys@
 dhclient
 dhcpcd-@initsys@
 diffutils

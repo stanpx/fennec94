@@ -4,6 +4,8 @@ xorg-xhost
 xorg-xinit
 xdg-user-dirs
 xdg-utils
+wayland
+xorg-xwayland
 
 # Drivers, libraries and configs
 nvidia-utils
