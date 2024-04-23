@@ -1,4 +1,5 @@
 mkinitcpio-nfs-utils
+squashfs-tools
 
 calamares-extensions
 
