@@ -19,7 +19,7 @@ mkdir -p ${PROFILES}/logs
 cd $WORKSPACE
 if [[ -d $PROFILES ]]; then
     cd $PROFILES
-    git checkout community
+#    git checkout community
     git pull
 else
     git clone https://gitea.artixlinux.org/artix/iso-profiles.git
