@@ -19,6 +19,7 @@ mkdir -p ${PROFILES}/logs
 cd $WORKSPACE
 if [[ -d $PROFILES ]]; then
     cd $PROFILES
+    git checkout community
     git pull
 else
     git clone https://gitea.artixlinux.org/artix/iso-profiles.git
@@ -26,7 +27,6 @@ fi
 
 cd $PROFILES
 all_profiles=($(find -maxdepth 1 -type d | sed 's|.*/||'| egrep -v "\.|common|linexa|git|logs|lowmem|anon|gnome|i3|community$" | sort))
-all_inits=('openrc' 'runit' 's6' 'suite66' 'dinit')
 all_inits=('openrc' 'runit' 's6' 'dinit')
 
 usage() {
@@ -88,6 +88,8 @@ echo "		inits		${CYAN}${inits[@]}${ALL_OFF}"
 
 cd $PROFILES && git checkout master
 for profile in ${profiles[@]}; do
+    unset COPY_PACMAN_CONF
+    [[ $profile =~ 'community' ]] && COPY_PACMAN_CONF='-w'
     for init in ${inits[@]}; do
         logfile=$PROFILES/logs/buildiso-$DATE
         logfile_debug=$logfile-$profile-$init
@@ -99,7 +101,7 @@ for profile in ${profiles[@]}; do
         [[ $init == 'openrc' ]] && cp ${WORKSPACE}/tweaks/rc.conf ${PROFILES}/$profile/root-overlay/etc/
         echo "VERSION_ID=$DATE" >| ${PROFILES}/$profile/root-overlay/etc/buildinfo
         echo "VARIANT=${profile}-${init}" >> ${PROFILES}/$profile/root-overlay/etc/buildinfo
-        nice -n 20 buildiso${branch} -p $profile -i $init 2>&1 >> ${logfile_debug}.log
+        nice -n 20 buildiso${branch} -p $profile -i $init $COPY_PACMAN_CONF 2>&1 >> ${logfile_debug}.log
         res=$?
         stamp=$(timestamp)
         if [ $res == 0 ]; then
@@ -108,7 +110,7 @@ for profile in ${profiles[@]}; do
             echo "$stamp == ${RED}Failed building   ${_branch} ${profile}-${init}${ALL_OFF}" >> $logfile.log
             echo "$stamp == ${RED}Retrying once     ${_branch} ${profile}-${init}${ALL_OFF}" >> $logfile.log
             echo "$stamp == Re-building       ${_branch} ${profile}-${init}" >> $logfile.log
-            nice -n 20 buildiso${branch} -p $profile -i $init 2>&1 >> ${logfile_debug}.log
+            nice -n 20 buildiso${branch} -p $profile -i $init $COPY_PACMAN_CONF 2>&1 >> ${logfile_debug}.log
             res=$?
             stamp=$(timestamp)
             if [ $res == 0 ]; then
