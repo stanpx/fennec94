@@ -21,6 +21,7 @@ dhcpcd-@initsys@
 diffutils
 dmraid
 dosfstools
+efibootmgr
 e2fsprogs
 ecryptfs-utils
 efibootmgr
@@ -60,6 +61,7 @@ pulseaudio-zeroconf
 reiserfsprogs
 rsync-@initsys@
 s-nail
+squashfs-tools
 sudo
 sysfsutils
 texinfo
