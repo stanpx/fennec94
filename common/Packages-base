@@ -24,7 +24,6 @@ dosfstools
 efibootmgr
 e2fsprogs
 ecryptfs-utils
-efibootmgr
 exfat-utils
 f2fs-tools
 grub
@@ -61,7 +60,6 @@ pulseaudio-zeroconf
 reiserfsprogs
 rsync-@initsys@
 s-nail
-squashfs-tools
 sudo
 sysfsutils
 texinfo
