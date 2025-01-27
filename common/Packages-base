@@ -54,6 +54,7 @@ ntfs-3g
 ntp-@initsys@
 openssh-@initsys@
 os-prober
+power-profiles-daemon-@initsys@
 pulseaudio-alsa
 pulseaudio-bluetooth
 pulseaudio-zeroconf
