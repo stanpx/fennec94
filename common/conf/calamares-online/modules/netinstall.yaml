@@ -8,6 +8,7 @@
     - linux
     - linux-headers
     - grub
+    - efibootmgr
     - sudo
 
 - name: "Kernel"
@@ -17,7 +18,6 @@
     - acpi_call
     - bbswitch
     - broadcom-wl
-    - r8168
     - tp_smapi
     - linux-lts
     - linux-lts-headers
@@ -38,6 +38,8 @@
     - linux-firmware-whence
     - sof-firmware
     - alsa-firmware
+    - intel-ucode
+    - amd-ucode
 
 - name: "Utilities"
   description: "System Utilities"
@@ -46,6 +48,17 @@
     - lsb-release
     - nano
     - vi
+
+- name: "Devel"
+  description: "Artix development"
+  selected: false
+  packages:
+    - base-devel
+    - artix-checkupdates
+    - artix-rebuild-order
+    - artools-base
+    - artools-iso
+    - artools-pkg
 
 - name: "Style"
   description: "Artix themes, icons, branding"
@@ -56,6 +69,7 @@
     - artix-breeze-sddm
     - artix-plasma-splash
     - artix-netinstall-presets
+    - artix-grub-theme
 
 - name: "Desktop"
   description: "Desktop"
@@ -112,7 +126,6 @@
         - qterminal
         - screengrab
         - xdg-desktop-portal-lxqt
-
     - name: "Plasma"
       description: "Plasma desktop"
       selected: false
@@ -177,78 +190,32 @@
         - systemsettings
         - wacomtablet
         - xdg-desktop-portal-kde
-
     - name: "kde-applications"
       description: "KDE applications"
       selected: false
       subgroups:
-    #     - name: "kde-accessibility"
-    #       description: "KDE accessibility"
-    #       packages:
-    #         - kmag
-    #         - kmousetool
-    #         - kmouth
-    #         - kontrast
         - name: "kde-graphics"
           description: "KDE graphics"
           packages:
-            # - arianna
-            # - colord-kde
             - gwenview
-            # - kamera
-            # - kcolorchooser
-            # - kdegraphics-thumbnailers
-            # - kimagemapeditor
-            # - koko
-            # - kolourpaint
-            # - kruler
+            - kolourpaint
             - okular
-            # - skanlite
             - spectacle
-            # - svgpart
-    #     - name: "kde-multimedia"
-    #       description: "KDE multimedia"
-    #       packages:
-    #         - audiocd-kio
-    #         - audiotube
-    #         - dragon
-    #         - elisa
-    #         - ffmpegthumbs
-    #         - juk
-    #         - k3b
-    #         - kamoso
-    #         - kasts
-    #         - kdenlive
-    #         - kmix
-    #         - kwave
-    #         - plasmatube
         - name: "kde-network"
           description: "KDE network"
           packages:
-            # - alligator
-            # - angelfish
             - falkon
             - kdeconnect
             - kdenetwork-filesharing
             - kget
-            # - kio-extras
-            # - kio-gdrive
-            # - kio-zeroconf
-            # - konqueror
             - konversation
-            # - kopete
             - krdc
             - krfb
-            # - ktorrent
-            # - neochat
-            # - signon-kwallet-extension
-            # - tokodon
         - name: "kde-system"
           description: "KDE system"
           packages:
             - dolphin
             - kcron
-            # - kde-inotify-survey
             - khelpcenter
             - kio-admin
             - ksystemlog
@@ -257,30 +224,13 @@
           description: "KDE utilities"
           packages:
             - ark
-            # - filelight
-            # - kalk
             - kate
-            # - kbackup
-            # - kcalc
             - kcharselect
             - kdebugsettings
-            # - kdf
             - kdialog
             - keditbookmarks
-            # - keysmith
             - kfind
             - kgpg
-            # - kongress
             - konsole
-            # - krecorder
-            # - kteatime
-            # - ktimer
-            # - ktrip
             - kwalletmanager
-            # - kweather
-            # - markdownpart
             - print-manager
-            # - skanpage
-            # - sweeper
-            # - telly-skout
-            # - yakuake
