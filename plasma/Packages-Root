@@ -85,3 +85,13 @@ artix-breeze-sddm
 artix-grub-theme
 artix-branding-base
 artix-plasma-splash
+
+# syslog-ng opt deps
+hiredis
+libdbi
+libesmtp
+libmaxminddb
+librabbitmq-c
+librdkafka
+mongo-c-driver
+net-snmp
