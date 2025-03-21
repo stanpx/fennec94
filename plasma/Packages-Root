@@ -59,6 +59,10 @@ sddm-@initsys@
 networkmanager-@initsys@
 cups-@initsys@
 
+pipewire-@initsys@
+pipewire-pulse-@initsys@
+wireplumber-@initsys@
+
 # apps
 ark
 dolphin
