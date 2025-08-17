@@ -19,7 +19,8 @@ xf86-video-intel
 xf86-video-nouveau
 xf86-video-sisusb
 xf86-video-vesa
-xf86-video-vmware
+# vmware driver segfaults in vbox guest
+#xf86-video-vmware
 xf86-video-voodoo
 
 # Layers
@@ -30,7 +31,6 @@ vulkan-swrast
 
 mesa-vdpau
 libva-mesa-driver
-libva-vdpau-driver
 libva-intel-driver
 gst-plugins-good
 gst-plugins-bad
