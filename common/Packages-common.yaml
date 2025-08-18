@@ -1,7 +1,7 @@
 ---
 # Packages common in all profiles
 
-packages_base:
+packages-base:
     - base
     - intel-ucode
     - amd-ucode
@@ -51,11 +51,11 @@ packages_base:
     - xfsprogs
     - zsh
 
-packages_apps:
+packages-apps:
     - powertop
     - inxi
 
-packages_xorg:
+packages-xorg:
     - xorg-server
     - xorg-xhost
     - xorg-xinit
@@ -92,7 +92,7 @@ packages_xorg:
     - ttf-roboto-mono
     - ttf-droid
 
-packages_dinit:
+packages-dinit:
     - blocaled
     - elogind-dinit
     - acpid-dinit
@@ -112,7 +112,7 @@ packages_dinit:
     - rsync-dinit
     - wpa_supplicant-dinit
 
-packages_openrc:
+packages-openrc:
     - openrc-settingsd
     - elogind-openrc
     - acpid-openrc
@@ -132,7 +132,7 @@ packages_openrc:
     - rsync-openrc
     - wpa_supplicant-openrc
 
-packages_runit:
+packages-runit:
     - blocaled
     - rsm
     - elogind-runit
@@ -153,7 +153,7 @@ packages_runit:
     - rsync-runit
     - wpa_supplicant-runit
 
-packages_s6:
+packages-s6:
     - blocaled
     - elogind-s6
     - acpid-s6
@@ -173,5 +173,5 @@ packages_s6:
     - rsync-s6
     - wpa_supplicant-s6
 
-packages_boot:
+packages-boot:
     - iso-initcpio

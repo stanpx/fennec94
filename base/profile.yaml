@@ -7,21 +7,39 @@ liveuser: "artix"
 autologin: True
 
 services:
-  - acpid
-  - bluetoothd
-  - cronie
-  - cupsd
-  - syslog-ng
-  - NetworkManager
-  - sddm
-  - power-profiles-daemon
-  - dbus
-  - pipewire
-  - pipewire-pulse
-  - wireplumber
+    - acpid
+    - bluetoothd
+    - cronie
+    - cupsd
+    - syslog-ng
+    - NetworkManager
+    - sddm
+    - power-profiles-daemon
+    - dbus
+    - pipewire
+    - pipewire-pulse
+    - wireplumber
 
 userservices:
-  - dbus
-  - pipewire
-  - pipewire-pulse
-  - wireplumber
+    - dbus
+    - pipewire
+    - pipewire-pulse
+    - wireplumber
+
+# loads by default common/Packages-common.yaml
+packages-root:
+    - mkinitcpio-nfs-utils
+    - squashfs-tools
+    - artix-grub-live
+
+packages-dinit:
+    - artix-live-dinit
+
+packages-openrc:
+    - artix-live-openrc
+
+packages-runit:
+    - artix-live-runit
+
+packages-s6:
+    - artix-live-s6
