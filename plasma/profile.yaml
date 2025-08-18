@@ -1,0 +1,27 @@
+---
+
+password: "artix"
+
+liveuser: "artix"
+
+autologin: True
+
+services:
+  - acpid
+  - bluetoothd
+  - cronie
+  - cupsd
+  - syslog-ng
+  - NetworkManager
+  - sddm
+  - power-profiles-daemon
+  - dbus
+  - pipewire
+  - pipewire-pulse
+  - wireplumber
+
+userservices:
+  - dbus
+  - pipewire
+  - pipewire-pulse
+  - wireplumber
