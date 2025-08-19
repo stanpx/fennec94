@@ -4,7 +4,7 @@ password: "artix"
 
 liveuser: "artix"
 
-autologin: True
+autologin: true
 
 services:
     - acpid
@@ -32,14 +32,14 @@ packages-root:
     - squashfs-tools
     - artix-grub-live
 
-packages-dinit:
+packages-root-dinit:
     - artix-live-dinit
 
-packages-openrc:
+packages-root-openrc:
     - artix-live-openrc
 
-packages-runit:
+packages-root-runit:
     - artix-live-runit
 
-packages-s6:
+packages-root-s6:
     - artix-live-s6
