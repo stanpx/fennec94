@@ -17,17 +17,18 @@ live-session:
     user-services:
         - dbus
 
-packages-root:
-    - mkinitcpio-nfs-utils
-    - squashfs-tools
-    - artix-grub-live
+rootfs:
+    packages:
+        - mkinitcpio-nfs-utils
+        - squashfs-tools
+        - artix-grub-live
 
-packages-root-init:
-    dinit:
-        - artix-live-dinit
-    openrc:
-        - artix-live-openrc
-    runit:
-        - artix-live-runit
-    s6:
-        - artix-live-s6
+    packages-init:
+        dinit:
+            - artix-live-dinit
+        openrc:
+            - artix-live-openrc
+        runit:
+            - artix-live-runit
+        s6:
+            - artix-live-s6
