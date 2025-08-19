@@ -126,17 +126,17 @@ rootfs:
             - sddm-runit
             - networkmanager-runit
             - cups-runit
-            - pipewire-runit
-            - pipewire-pulse-runit
-            - wireplumber-runit
+            # - pipewire-runit
+            # - pipewire-pulse-runit
+            # - wireplumber-runit
         s6:
             - syslog-ng-s6
             - sddm-s6
             - networkmanager-s6
             - cups-s6
-            - pipewire-s6
-            - pipewire-pulse-s6
-            - wireplumber-s6
+            # - pipewire-s6
+            # - pipewire-pulse-s6
+            # - wireplumber-s6
 
 livefs:
     packages:
