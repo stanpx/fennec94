@@ -4,7 +4,7 @@ live-session:
     user: "artix"
     password: "artix"
     autologin: true
-    has-xlibre: false
+    use-xlibre: false
     services:
         - acpid
         - bluetoothd
@@ -22,7 +22,6 @@ rootfs:
         - mkinitcpio-nfs-utils
         - squashfs-tools
         - artix-grub-live
-
     packages-init:
         dinit:
             - artix-live-dinit
