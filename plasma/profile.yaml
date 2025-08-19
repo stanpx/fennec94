@@ -4,7 +4,7 @@ password: "artix"
 
 liveuser: "artix"
 
-autologin: True
+autologin: true
 
 services:
     - acpid
@@ -110,7 +110,7 @@ packages-root:
     - mongo-c-driver
     - net-snmp
 
-packages-dinit:
+packages-root-dinit:
     - syslog-ng-dinit
     - sddm-dinit
     - networkmanager-dinit
@@ -119,7 +119,7 @@ packages-dinit:
     - pipewire-pulse-dinit
     - wireplumber-dinit
 
-packages-openrc:
+packages-root-openrc:
     - syslog-ng-openrc
     - sddm-openrc
     - networkmanager-openrc
@@ -128,7 +128,7 @@ packages-openrc:
     - pipewire-pulse-openrc
     - wireplumber-openrc
 
-packages-runit:
+packages-root-runit:
     - syslog-ng-runit
     - sddm-runit
     - networkmanager-runit
@@ -137,7 +137,7 @@ packages-runit:
     - pipewire-pulse-runit
     - wireplumber-runit
 
-packages-s6:
+packages-root-s6:
     - syslog-ng-s6
     - sddm-s6
     - networkmanager-s6
