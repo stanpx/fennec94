@@ -103,41 +103,39 @@ packages-root:
     - mongo-c-driver
     - net-snmp
 
-packages-root-dinit:
-    - syslog-ng-dinit
-    - sddm-dinit
-    - networkmanager-dinit
-    - cups-dinit
-    - pipewire-dinit
-    - pipewire-pulse-dinit
-    - wireplumber-dinit
-
-packages-root-openrc:
-    - syslog-ng-openrc
-    - sddm-openrc
-    - networkmanager-openrc
-    - cups-openrc
-    - pipewire-openrc
-    - pipewire-pulse-openrc
-    - wireplumber-openrc
-
-packages-root-runit:
-    - syslog-ng-runit
-    - sddm-runit
-    - networkmanager-runit
-    - cups-runit
-    - pipewire-runit
-    - pipewire-pulse-runit
-    - wireplumber-runit
-
-packages-root-s6:
-    - syslog-ng-s6
-    - sddm-s6
-    - networkmanager-s6
-    - cups-s6
-    - pipewire-s6
-    - pipewire-pulse-s6
-    - wireplumber-s6
+packages-root-init:
+    dinit:
+        - syslog-ng-dinit
+        - sddm-dinit
+        - networkmanager-dinit
+        - cups-dinit
+        - pipewire-dinit
+        - pipewire-pulse-dinit
+        - wireplumber-dinit
+    openrc:
+        - syslog-ng-openrc
+        - sddm-openrc
+        - networkmanager-openrc
+        - cups-openrc
+        - pipewire-openrc
+        - pipewire-pulse-openrc
+        - wireplumber-openrc
+    runit:
+        - syslog-ng-runit
+        - sddm-runit
+        - networkmanager-runit
+        - cups-runit
+        - pipewire-runit
+        - pipewire-pulse-runit
+        - wireplumber-runit
+    s6:
+        - syslog-ng-s6
+        - sddm-s6
+        - networkmanager-s6
+        - cups-s6
+        - pipewire-s6
+        - pipewire-pulse-s6
+        - wireplumber-s6
 
 packages-live:
     - mkinitcpio-nfs-utils
@@ -148,14 +146,12 @@ packages-live:
     - broadcom-wl
     - artix-docs
 
-packages-live-dinit:
-    - artix-live-dinit
-
-packages-live-openrc:
-    - artix-live-openrc
-
-packages-live-runit:
-    - artix-live-runit
-
-packages-live-s6:
-    - artix-live-s6
+packages-live-init:
+    dinit:
+        - artix-live-dinit
+    openrc:
+        - artix-live-openrc
+    runit:
+        - artix-live-runit
+    s6:
+        - artix-live-s6

@@ -92,86 +92,84 @@ packages-xorg:
     - ttf-roboto-mono
     - ttf-droid
 
-packages-dinit:
-    - blocaled
-    - elogind-dinit
-    - acpid-dinit
-    - avahi-dinit
-    - bluez-dinit
-    - cronie-dinit
-    - cryptsetup-dinit
-    - dbus-dinit
-    - dhcpcd-dinit
-    - haveged-dinit
-    - lvm2-dinit
-    - mdadm-dinit
-    - nfs-utils-dinit
-    - ntp-dinit
-    - openssh-dinit
-    - power-profiles-daemon-dinit
-    - rsync-dinit
-    - wpa_supplicant-dinit
-
-packages-openrc:
-    - openrc-settingsd
-    - elogind-openrc
-    - acpid-openrc
-    - avahi-openrc
-    - bluez-openrc
-    - cronie-openrc
-    - cryptsetup-openrc
-    - dbus-openrc
-    - dhcpcd-openrc
-    - haveged-openrc
-    - lvm2-openrc
-    - mdadm-openrc
-    - nfs-utils-openrc
-    - ntp-openrc
-    - openssh-openrc
-    - power-profiles-daemon-openrc
-    - rsync-openrc
-    - wpa_supplicant-openrc
-
-packages-runit:
-    - blocaled
-    - rsm
-    - elogind-runit
-    - acpid-runit
-    - avahi-runit
-    - bluez-runit
-    - cronie-runit
-    - cryptsetup-runit
-    - dbus-runit
-    - dhcpcd-runit
-    - haveged-runit
-    - lvm2-runit
-    - mdadm-runit
-    - nfs-utils-runit
-    - ntp-runit
-    - openssh-runit
-    - power-profiles-daemon-runit
-    - rsync-runit
-    - wpa_supplicant-runit
-
-packages-s6:
-    - blocaled
-    - elogind-s6
-    - acpid-s6
-    - avahi-s6
-    - bluez-s6
-    - cronie-s6
-    - cryptsetup-s6
-    - dbus-s6
-    - dhcpcd-s6
-    - haveged-s6
-    - lvm2-s6
-    - mdadm-s6
-    - nfs-utils-s6
-    - ntp-s6
-    - openssh-s6
-    - power-profiles-daemon-s6
-    - rsync-s6
-    - wpa_supplicant-s6
+packages-init:
+    dinit:
+        - blocaled
+        - elogind-dinit
+        - acpid-dinit
+        - avahi-dinit
+        - bluez-dinit
+        - cronie-dinit
+        - cryptsetup-dinit
+        - dbus-dinit
+        - dhcpcd-dinit
+        - haveged-dinit
+        - lvm2-dinit
+        - mdadm-dinit
+        - nfs-utils-dinit
+        - ntp-dinit
+        - openssh-dinit
+        - power-profiles-daemon-dinit
+        - rsync-dinit
+        - wpa_supplicant-dinit
+    openrc:
+        - openrc-settingsd
+        - elogind-openrc
+        - acpid-openrc
+        - avahi-openrc
+        - bluez-openrc
+        - cronie-openrc
+        - cryptsetup-openrc
+        - dbus-openrc
+        - dhcpcd-openrc
+        - haveged-openrc
+        - lvm2-openrc
+        - mdadm-openrc
+        - nfs-utils-openrc
+        - ntp-openrc
+        - openssh-openrc
+        - power-profiles-daemon-openrc
+        - rsync-openrc
+        - wpa_supplicant-openrc
+    runit:
+        - blocaled
+        - rsm
+        - elogind-runit
+        - acpid-runit
+        - avahi-runit
+        - bluez-runit
+        - cronie-runit
+        - cryptsetup-runit
+        - dbus-runit
+        - dhcpcd-runit
+        - haveged-runit
+        - lvm2-runit
+        - mdadm-runit
+        - nfs-utils-runit
+        - ntp-runit
+        - openssh-runit
+        - power-profiles-daemon-runit
+        - rsync-runit
+        - wpa_supplicant-runit
+    s6:
+        - blocaled
+        - elogind-s6
+        - acpid-s6
+        - avahi-s6
+        - bluez-s6
+        - cronie-s6
+        - cryptsetup-s6
+        - dbus-s6
+        - dhcpcd-s6
+        - haveged-s6
+        - lvm2-s6
+        - mdadm-s6
+        - nfs-utils-s6
+        - ntp-s6
+        - openssh-s6
+        - power-profiles-daemon-s6
+        - rsync-s6
+        - wpa_supplicant-s6
 
 packages-boot:
     - iso-initcpio

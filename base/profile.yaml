@@ -21,14 +21,12 @@ packages-root:
     - squashfs-tools
     - artix-grub-live
 
-packages-root-dinit:
-    - artix-live-dinit
-
-packages-root-openrc:
-    - artix-live-openrc
-
-packages-root-runit:
-    - artix-live-runit
-
-packages-root-s6:
-    - artix-live-s6
+packages-root-init:
+    dinit:
+        - artix-live-dinit
+    openrc:
+        - artix-live-openrc
+    runit:
+        - artix-live-runit
+    s6:
+        - artix-live-s6
