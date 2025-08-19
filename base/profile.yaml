@@ -1,8 +1,8 @@
 ---
 
 live-session:
+    user: "artix"
     password: "artix"
-    liveuser: "artix"
     autologin: true
     services:
         - acpid
@@ -13,7 +13,7 @@ live-session:
         - NetworkManager
         - sddm
         - power-profiles-daemon
-    userservices:
+    user-services:
         - dbus
 
 packages-root:
