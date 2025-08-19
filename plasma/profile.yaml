@@ -1,30 +1,23 @@
 ---
 
-password: "artix"
-
-liveuser: "artix"
-
-autologin: true
-
-services:
-    - acpid
-    - bluetoothd
-    - cronie
-    - cupsd
-    - syslog-ng
-    - NetworkManager
-    - sddm
-    - power-profiles-daemon
-    - dbus
-    - pipewire
-    - pipewire-pulse
-    - wireplumber
-
-userservices:
-    - dbus
-    - pipewire
-    - pipewire-pulse
-    - wireplumber
+live-session:
+    password: "artix"
+    liveuser: "artix"
+    autologin: true
+    services:
+        - acpid
+        - bluetoothd
+        - cronie
+        - cupsd
+        - syslog-ng
+        - NetworkManager
+        - sddm
+        - power-profiles-daemon
+    userservices:
+        - dbus
+        - pipewire
+        - pipewire-pulse
+        - wireplumber
 
 packages-root:
     - bluedevil

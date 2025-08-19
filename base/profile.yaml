@@ -1,32 +1,21 @@
 ---
 
-password: "artix"
+live-session:
+    password: "artix"
+    liveuser: "artix"
+    autologin: true
+    services:
+        - acpid
+        - bluetoothd
+        - cronie
+        - cupsd
+        - syslog-ng
+        - NetworkManager
+        - sddm
+        - power-profiles-daemon
+    userservices:
+        - dbus
 
-liveuser: "artix"
-
-autologin: true
-
-services:
-    - acpid
-    - bluetoothd
-    - cronie
-    - cupsd
-    - syslog-ng
-    - NetworkManager
-    - sddm
-    - power-profiles-daemon
-    - dbus
-    - pipewire
-    - pipewire-pulse
-    - wireplumber
-
-userservices:
-    - dbus
-    - pipewire
-    - pipewire-pulse
-    - wireplumber
-
-# loads by default common/Packages-common.yaml
 packages-root:
     - mkinitcpio-nfs-utils
     - squashfs-tools
