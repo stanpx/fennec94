@@ -1,0 +1,33 @@
+---
+
+live-session:
+    user: "artix"
+    password: "artix"
+    autologin: true
+    use-xlibre: false
+    services:
+        - acpid
+        - bluetoothd
+        - cronie
+        - cupsd
+        - syslog-ng
+        - NetworkManager
+        - sddm
+        - power-profiles-daemon
+    user-services:
+        - dbus
+
+rootfs:
+    packages:
+        - mkinitcpio-nfs-utils
+        - squashfs-tools
+        - artix-grub-live
+    packages-init:
+        dinit:
+            - artix-live-dinit
+        openrc:
+            - artix-live-openrc
+        runit:
+            - artix-live-runit
+        s6:
+            - artix-live-s6
