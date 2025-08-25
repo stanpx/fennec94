@@ -27,6 +27,7 @@ rootfs:
             - syslog-ng-dinit
             - networkmanager-dinit
             - cups-dinit
+            - dinit-user-spawn
         openrc:
             - artix-live-openrc
             - syslog-ng-openrc
