@@ -104,40 +104,23 @@ rootfs:
         - librdkafka
         - mongo-c-driver
         - net-snmp
+        - init-syslog-ng
+        - init-sddm
+        - init-networkmanager
+        - init-cups
+
     packages-init:
         dinit:
-            - syslog-ng-dinit
-            - sddm-dinit
-            - networkmanager-dinit
-            - cups-dinit
             - pipewire-dinit
             - pipewire-pulse-dinit
             - wireplumber-dinit
             - dinit-user-spawn
         openrc:
-            - syslog-ng-openrc
-            - sddm-openrc
-            - networkmanager-openrc
-            - cups-openrc
             - pipewire-openrc
             - pipewire-pulse-openrc
             - wireplumber-openrc
-        runit:
-            - syslog-ng-runit
-            - sddm-runit
-            - networkmanager-runit
-            - cups-runit
-            # - pipewire-runit
-            # - pipewire-pulse-runit
-            # - wireplumber-runit
-        s6:
-            - syslog-ng-s6
-            - sddm-s6
-            - networkmanager-s6
-            - cups-s6
-            # - pipewire-s6
-            # - pipewire-pulse-s6
-            # - wireplumber-s6
+        runit: []
+        s6: []
 
 livefs:
     packages:
@@ -148,12 +131,4 @@ livefs:
         - virtualbox-guest-utils
         - broadcom-wl
         - artix-docs
-    packages-init:
-        dinit:
-            - artix-live-dinit
-        openrc:
-            - artix-live-openrc
-        runit:
-            - artix-live-runit
-        s6:
-            - artix-live-s6
+        - init-artix-live

@@ -20,26 +20,14 @@ rootfs:
         - mkinitcpio-nfs-utils
         - squashfs-tools
         - artix-grub-live
+        - init-syslog-ng
+        - init-networkmanager
+        - init-cups
+        - init-artix-live
 
     packages-init:
         dinit:
-            - artix-live-dinit
-            - syslog-ng-dinit
-            - networkmanager-dinit
-            - cups-dinit
             - dinit-user-spawn
-        openrc:
-            - artix-live-openrc
-            - syslog-ng-openrc
-            - networkmanager-openrc
-            - cups-openrc
-        runit:
-            - artix-live-runit
-            - syslog-ng-runit
-            - networkmanager-runit
-            - cups-runit
-        s6:
-            - artix-live-s6
-            - syslog-ng-s6
-            - networkmanager-s6
-            - cups-s6
+        openrc: []
+        runit: []
+        s6: []
