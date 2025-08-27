@@ -140,4 +140,12 @@ livefs:
     - virtualbox-guest-utils
     - broadcom-wl
     - artix-docs
-    - init-artix-live
+  packages-init:
+    dinit:
+      - artix-live-dinit
+    openrc:
+      - artix-live-openrc
+    runit:
+      - artix-live-runit
+    s6:
+      - artix-live-s6
