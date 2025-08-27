@@ -1,33 +1,31 @@
 ---
 
 live-session:
-    user: "artix"
-    password: "artix"
-    autologin: true
-    use-xlibre: false
-    services:
-        - acpid
-        - bluetoothd
-        - cronie
-        - cupsd
-        - syslog-ng
-        - NetworkManager
-    user-services:
-        - dbus
-
+  user: artix
+  password: artix
+  autologin: true
+  use-xlibre: false
+  services:
+    - acpid
+    - bluetoothd
+    - cronie
+    - cupsd
+    - syslog-ng
+    - NetworkManager
+  user-services:
+    - dbus
 rootfs:
-    packages:
-        - mkinitcpio-nfs-utils
-        - squashfs-tools
-        - artix-grub-live
-        - init-syslog-ng
-        - init-networkmanager
-        - init-cups
-        - init-artix-live
-
-    packages-init:
-        dinit:
-            - dinit-user-spawn
-        openrc: []
-        runit: []
-        s6: []
+  packages:
+    - mkinitcpio-nfs-utils
+    - squashfs-tools
+    - artix-grub-live
+    - init-syslog-ng
+    - init-networkmanager
+    - init-cups
+    - init-artix-live
+  packages-init:
+    dinit:
+      - dinit-user-spawn
+    openrc: []
+    runit: []
+    s6: []
