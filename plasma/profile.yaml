@@ -103,22 +103,34 @@ rootfs:
     - librdkafka
     - mongo-c-driver
     - net-snmp
-    - init-syslog-ng
-    - init-sddm
-    - init-networkmanager
-    - init-cups
   packages-init:
     dinit:
       - pipewire-dinit
       - pipewire-pulse-dinit
       - wireplumber-dinit
       - dinit-user-spawn
+      - syslog-ng-dinit
+      - sddm-dinit
+      - networkmanager-dinit
+      - cups-dinit
     openrc:
       - pipewire-openrc
       - pipewire-pulse-openrc
       - wireplumber-openrc
-    runit: []
-    s6: []
+      - syslog-ng-openrc
+      - sddm-openrc
+      - networkmanager-openrc
+      - cups-openrc
+    runit:
+      - syslog-ng-runit
+      - sddm-runit
+      - networkmanager-runit
+      - cups-runit
+    s6:
+      - syslog-ng-s6
+      - sddm-s6
+      - networkmanager-s6
+      - cups-s6
 livefs:
   packages:
     - mkinitcpio-nfs-utils
