@@ -96,6 +96,7 @@ packages-xlibre:
   - xdg-user-dirs
   - xdg-utils
   - xlibre-xf86-input-vmmouse
+  - xlibre-xf86-input-wacom
   - xlibre-xf86-video-amdgpu
   - xlibre-xf86-video-ati
   - xlibre-xf86-video-dummy
@@ -123,6 +124,8 @@ packages-xlibre:
   - ttf-liberation
   - ttf-roboto
   - ttf-roboto-mono
+  - wayland
+  - xorg-xwayland
 packages-init:
   dinit:
     - blocaled
