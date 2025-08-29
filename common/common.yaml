@@ -71,30 +71,14 @@ packages-xorg:
   - xf86-video-sisusb
   - xf86-video-vesa
   - xf86-video-voodoo
-  - vkd3d
-  - vulkan-intel
-  - vulkan-radeon
-  - vulkan-swrast
-  - mesa-vdpau
-  - libva-mesa-driver
-  - libva-intel-driver
-  - gst-plugins-good
-  - gst-plugins-bad
-  - gst-plugins-ugly
-  - gst-libav
-  - terminus-font
-  - ttf-droid
-  - ttf-inconsolata
-  - ttf-liberation
-  - ttf-roboto
-  - ttf-roboto-mono
-  - ttf-droid
 packages-xlibre:
   - xlibre-xserver
   - xorg-xhost
   - xorg-xinit
   - xdg-user-dirs
   - xdg-utils
+  - wayland
+  - xorg-xwayland
   - xlibre-xf86-input-vmmouse
   - xlibre-xf86-input-wacom
   - xlibre-xf86-video-amdgpu
@@ -107,25 +91,25 @@ packages-xlibre:
   - xlibre-xf86-video-qxl
   - xlibre-xf86-video-vesa
   - xlibre-xf86-video-voodoo
-  - vkd3d
-  - vulkan-intel
-  - vulkan-radeon
-  - vulkan-swrast
-  - mesa-vdpau
-  - libva-mesa-driver
-  - libva-intel-driver
-  - gst-plugins-good
-  - gst-plugins-bad
-  - gst-plugins-ugly
-  - gst-libav
+packages-misc:
   - terminus-font
   - ttf-droid
   - ttf-inconsolata
   - ttf-liberation
   - ttf-roboto
   - ttf-roboto-mono
-  - wayland
-  - xorg-xwayland
+  - ttf-droid
+  # - vkd3d
+  # - vulkan-intel
+  # - vulkan-radeon
+  # - vulkan-swrast
+  # - mesa-vdpau
+  # - libva-mesa-driver
+  # - libva-intel-driver
+  # - gst-plugins-good
+  # - gst-plugins-bad
+  # - gst-plugins-ugly
+  # - gst-libav
 packages-init:
   dinit:
     - blocaled
