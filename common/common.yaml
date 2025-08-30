@@ -56,6 +56,7 @@ packages-apps:
 packages-xorg:
   - xorg-server
   - xf86-input-vmmouse
+  - xf86-input-wacom
   - xf86-video-amdgpu
   - xf86-video-ati
   - xf86-video-dummy
@@ -68,12 +69,6 @@ packages-xorg:
   - xf86-video-voodoo
 packages-xlibre:
   - xlibre-xserver
-  - xorg-xhost
-  - xorg-xinit
-  - xdg-user-dirs
-  - xdg-utils
-  - wayland
-  - xorg-xwayland
   - xlibre-xf86-input-vmmouse
   - xlibre-xf86-input-wacom
   - xlibre-xf86-video-amdgpu
