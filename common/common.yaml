@@ -55,12 +55,6 @@ packages-apps:
   - inxi
 packages-xorg:
   - xorg-server
-  - xorg-xhost
-  - xorg-xinit
-  - xdg-user-dirs
-  - xdg-utils
-  - wayland
-  - xorg-xwayland
   - xf86-input-vmmouse
   - xf86-video-amdgpu
   - xf86-video-ati
@@ -69,18 +63,12 @@ packages-xorg:
   - xf86-video-intel
   - xf86-video-nouveau
   - xf86-video-sisusb
+  - xf86-video-qxl
   - xf86-video-vesa
   - xf86-video-voodoo
 packages-xlibre:
   - xlibre-xserver
-  - xorg-xhost
-  - xorg-xinit
-  - xdg-user-dirs
-  - xdg-utils
-  - wayland
-  - xorg-xwayland
   - xlibre-xf86-input-vmmouse
-  - xlibre-xf86-input-wacom
   - xlibre-xf86-video-amdgpu
   - xlibre-xf86-video-ati
   - xlibre-xf86-video-dummy
@@ -92,6 +80,12 @@ packages-xlibre:
   - xlibre-xf86-video-vesa
   - xlibre-xf86-video-voodoo
 packages-misc:
+  - xorg-xhost
+  - xorg-xinit
+  - xdg-user-dirs
+  - xdg-utils
+  - wayland
+  - xorg-xwayland
   - terminus-font
   - ttf-droid
   - ttf-inconsolata
