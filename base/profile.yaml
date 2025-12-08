@@ -10,7 +10,7 @@ live-session:
     - bluetoothd
     - cronie
     - cupsd
-    - syslog-ng
+    - metalog
     - NetworkManager
   user-services:
     - dbus
@@ -22,22 +22,22 @@ rootfs:
   packages-init:
     dinit:
       - dinit-user-spawn
-      - syslog-ng-dinit
+      - metalog-dinit
       - networkmanager-dinit
       - cups-dinit
       - artix-live-dinit
     openrc:
-      - syslog-ng-openrc
+      - metalog-openrc
       - networkmanager-openrc
       - cups-openrc
       - artix-live-openrc
     runit:
-      - syslog-ng-runit
+      - metalog-runit
       - networkmanager-runit
       - cups-runit
       - artix-live-runit
     s6:
-      - syslog-ng-s6
+      - metalog-s6
       - networkmanager-s6
       - cups-s6
       - artix-live-s6
