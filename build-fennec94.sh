@@ -89,10 +89,31 @@ build_with_docker() {
         -e "INIT_SYSTEM=${INIT_SYSTEM}" \
         "${DOCKER_IMAGE}" \
         /bin/bash -euo pipefail -c '
+            echo "=== Configuring fast Americas Artix mirrors and DisableDownloadTimeout ==="
+            cat <<"EOF" > /etc/pacman.d/mirrorlist
+# Fast Americas Artix Linux mirrors + primary mirror fallback
+Server = https://mirror.csclub.uwaterloo.ca/artixlinux/$repo/os/$arch
+Server = https://mirrors.ocf.berkeley.edu/artix-linux/$repo/os/$arch
+Server = https://mirrors.rit.edu/artixlinux/$repo/os/$arch
+Server = https://artixlinux.adu.ar/$repo/os/$arch
+Server = https://mirror1.artixlinux.org/repos/$repo/os/$arch
+EOF
+
+            if ! grep -Eq "^[[:space:]]*DisableDownloadTimeout([[:space:]]|$)" /etc/pacman.conf; then
+                sed -i "/^\[options\]/a DisableDownloadTimeout" /etc/pacman.conf
+            fi
+
             echo "=== Updating Artix container and installing artools-iso ==="
             pacman-key --init
             pacman-key --populate artix
             pacman -Syu --noconfirm artools-iso rsync
+
+            # Also enable DisableDownloadTimeout in artools buildiso pacman configs
+            for pac_conf in /usr/share/artools/pacman.conf.d/iso-*.conf; do
+                if [ -f "${pac_conf}" ] && ! grep -Eq "^[[:space:]]*DisableDownloadTimeout([[:space:]]|$)" "${pac_conf}"; then
+                    sed -i "/^\[options\]/a DisableDownloadTimeout" "${pac_conf}"
+                fi
+            done
 
             echo "=== Copying iso-profiles and fennec94 profile ==="
             # Prepare both system and workspace profile directories for artools compatibility
