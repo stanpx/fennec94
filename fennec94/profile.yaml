@@ -1,0 +1,95 @@
+---
+# Fennec 94 Artix ISO Profile (based on base, OpenRC / NoSystemD)
+
+identity:
+  name: "Fennec 94"
+  id: "fennec94"
+  iso-label: "FENNEC94"
+  hostname: "fennec94"
+
+live-session:
+  user: fennec
+  password: fennec
+  autologin: true
+  use-xlibre: false
+  services:
+    - acpid
+    - alsasound
+    - dbus
+    - elogind
+    - lightdm
+    - local
+    - metalog
+    - NetworkManager
+  user-services:
+    - dbus
+
+rootfs:
+  packages:
+    - linux-lts
+    - linux-firmware
+    - mkinitcpio
+    - mkinitcpio-nfs-utils
+    - squashfs-tools
+    - artix-grub-live
+    - grub
+    - efibootmgr
+    - os-prober
+    - openrc
+    - acpid
+    - metalog
+    - networkmanager
+    - network-manager-applet
+    - alsa-utils
+    - lightdm
+    - lightdm-gtk-greeter
+    - xorg-server
+    - xorg-xinit
+    - xf86-input-libinput
+    - xf86-video-vesa
+    - xf86-video-fbdev
+    - xf86-video-intel
+    - xf86-video-amdgpu
+    - xf86-video-ati
+    - xf86-video-nouveau
+    - xfce4-session
+    - xfwm4
+    - xfce4-panel
+    - xfdesktop
+    - thunar
+    - xfce4-settings
+    - xfce4-terminal
+    - mousepad
+    - libreoffice-still
+    - inkscape
+    - cherrytree
+    - mtpaint
+    - dia
+    - audacious
+    - mpv
+    - pidgin
+    - hexchat
+    - geany
+    - xarchiver
+    - galculator
+    - aisleriot
+    - xbill
+    - fastfetch
+    - noto-fonts
+    - ttf-dejavu
+    - terminus-font
+    - gtk-engine-murrine
+    - gtk-engines
+    - xdg-utils
+    - xdg-user-dirs
+    - gvfs
+  packages-init:
+    openrc:
+      - elogind-openrc
+      - dbus-openrc
+      - networkmanager-openrc
+      - alsa-utils-openrc
+      - lightdm-openrc
+      - metalog-openrc
+      - acpid-openrc
+      - artix-live-openrc

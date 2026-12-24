@@ -1,0 +1,6 @@
+include "/usr/share/themes/Chicago95/gtk-2.0/gtkrc"
+
+gtk-theme-name="Chicago95"
+gtk-icon-theme-name="Redmond97"
+gtk-font-name="DejaVu Sans 9"
+gtk-enable-animations=0

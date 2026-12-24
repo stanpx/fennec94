@@ -1,0 +1,8 @@
+NAME="Fennec 94"
+PRETTY_NAME="Fennec 94"
+ID=fennec94
+ID_LIKE=artix
+BUILD_ID=rolling
+ANSI_COLOR="38;2;23;147;209"
+HOME_URL="https://artixlinux.org/"
+LOGO=fennec94

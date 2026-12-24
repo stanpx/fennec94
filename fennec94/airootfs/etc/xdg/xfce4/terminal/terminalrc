@@ -1,0 +1,22 @@
+[Configuration]
+BackgroundMode=TERMINAL_BACKGROUND_SOLID
+ColorBackground=#000000
+ColorForeground=#c0c0c0
+ColorCursor=#ffffff
+ColorBold=#ffffff
+ColorBoldUseDefault=FALSE
+ColorPalette=#000000;#aa0000;#00aa00;#aa5500;#0000aa;#aa00aa;#00aaaa;#aaaaaa;#555555;#ff5555;#55ff55;#ffff55;#5555ff;#ff55ff;#55ffff;#ffffff
+FontName=Terminus 12
+FontUseSystem=FALSE
+MiscAlwaysShowTabs=FALSE
+MiscBell=FALSE
+MiscBordersDefault=TRUE
+MiscCursorBlinks=TRUE
+MiscCursorShape=TERMINAL_CURSOR_SHAPE_BLOCK
+MiscDefaultGeometry=80x24
+MiscMenubarDefault=TRUE
+MiscMouseAutohide=FALSE
+MiscToolbarDefault=FALSE
+MiscScrollOnOutput=FALSE
+MiscScrollOnKeystroke=TRUE
+ScrollingLines=2000

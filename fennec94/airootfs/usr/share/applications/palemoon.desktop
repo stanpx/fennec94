@@ -1,0 +1,22 @@
+[Desktop Entry]
+Version=1.0
+Name=Pale Moon
+GenericName=Web Browser
+Comment=Browse the World Wide Web with Pale Moon (SSE2)
+Exec=/usr/bin/palemoon %u
+Icon=palemoon
+Terminal=false
+Type=Application
+MimeType=text/html;text/xml;application/xhtml+xml;application/xml;application/rss+xml;application/rdf+xml;image/gif;image/jpeg;image/png;x-scheme-handler/http;x-scheme-handler/https;x-scheme-handler/ftp;x-scheme-handler/chrome;video/webm;application/x-xpinstall;
+StartupNotify=true
+StartupWMClass=Pale moon
+Categories=Network;WebBrowser;
+Actions=new-window;new-private-window;
+
+[Desktop Action new-window]
+Name=Open a New Window
+Exec=/usr/bin/palemoon -new-window
+
+[Desktop Action new-private-window]
+Name=Open a New Private Window
+Exec=/usr/bin/palemoon -private-window

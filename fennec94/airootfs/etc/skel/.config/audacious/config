@@ -1,0 +1,11 @@
+[audacious]
+use_qt=FALSE
+iface=skins
+
+[skins]
+skin=/usr/share/audacious/Skins/Default
+autoscroll=TRUE
+double_size=FALSE
+player_shaded=FALSE
+playlist_visible=TRUE
+equalizer_visible=TRUE

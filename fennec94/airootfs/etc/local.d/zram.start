@@ -1,0 +1,29 @@
+#!/bin/sh
+# Fennec 94 OpenRC local.d script: initialize ZRAM swap with lz4 compression
+
+set -e
+
+modprobe zram num_devices=1
+
+# Wait briefly for sysfs node if needed
+i=0
+while [ ! -e /sys/block/zram0 ] && [ "$i" -lt 20 ]; do
+    sleep 0.1
+    i=$((i + 1))
+done
+
+[ -e /sys/block/zram0 ] || exit 1
+
+# Reset device if previously initialized
+echo 1 > /sys/block/zram0/reset 2>/dev/null || true
+
+# Configure LZ4 compression algorithm
+echo lz4 > /sys/block/zram0/comp_algorithm
+
+# Allocate 50% of total RAM in bytes for ZRAM
+mem_kb=$(awk '/^MemTotal:/ {print $2}' /proc/meminfo)
+zram_bytes=$((mem_kb * 1024 / 2))
+echo "$zram_bytes" > /sys/block/zram0/disksize
+
+mkswap -L fennec94-zram /dev/zram0 >/dev/null
+swapon -p 100 /dev/zram0

@@ -1,0 +1,13 @@
+format 11
+iface /usr/lib/audacious/General/skins.so
+stamp 0
+enabled 1
+iface /usr/lib/audacious/General/skins-qt.so
+stamp 0
+enabled 1
+iface /usr/lib/audacious/General/gtkui.so
+stamp 0
+enabled 0
+iface /usr/lib/audacious/General/qtui.so
+stamp 0
+enabled 0

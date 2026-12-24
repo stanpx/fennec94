@@ -1,0 +1,138 @@
+#!/usr/bin/env bash
+# Fennec 94 ISO Builder (Artix Linux OpenRC / NoSystemD)
+# 1. Downloads and extracts official Pale Moon Linux GTK3 SSE2 if missing
+# 2. Runs privileged artixlinux/artixlinux:latest Docker container with artools-iso
+# 3. Builds the fennec94 OpenRC ISO and copies the resulting .iso to the current directory
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+OUT_DIR="$(pwd)"
+PROFILE_NAME="fennec94"
+INIT_SYSTEM="openrc"
+PROFILE_DIR="${SCRIPT_DIR}/${PROFILE_NAME}"
+AIROOT="${PROFILE_DIR}/airootfs"
+PALEMOON_DIR="${AIROOT}/opt/palemoon"
+PALEMOON_URL="${PALEMOON_URL:-https://www.palemoon.org/download.php?mirror=us&bits=64&type=linuxgtk3}"
+DOCKER_IMAGE="${DOCKER_IMAGE:-artixlinux/artixlinux:latest}"
+
+log() {
+    printf '\033[1;34m[Fennec 94]\033[0m %s\n' "$*"
+}
+
+err() {
+    printf '\033[1;31m[Fennec 94 ERROR]\033[0m %s\n' "$*" >&2
+    exit 1
+}
+
+# 1. Ensure Pale Moon Linux GTK3 SSE2 is present in fennec94/airootfs/opt/palemoon/
+ensure_palemoon() {
+    mkdir -p "${PALEMOON_DIR}"
+
+    # Check if directory is empty (ignoring .gitkeep) or missing the palemoon binary
+    local non_keep
+    non_keep="$(find "${PALEMOON_DIR}" -mindepth 1 -maxdepth 1 ! -name '.gitkeep' | head -n 1 || true)"
+
+    if [ -z "${non_keep}" ] || [ ! -x "${PALEMOON_DIR}/palemoon" ]; then
+        command -v curl >/dev/null 2>&1 || err "curl is required to download Pale Moon."
+        command -v tar >/dev/null 2>&1 || err "tar is required to extract Pale Moon."
+
+        local tmp_tar
+        tmp_tar="$(mktemp /tmp/palemoon-gtk3-sse2.XXXXXX.tar.xz)"
+        trap 'rm -f "${tmp_tar}"' EXIT
+
+        log "Downloading official Pale Moon Linux GTK3 SSE2 tarball..."
+        curl -fL -A "Mozilla/5.0" "${PALEMOON_URL}" -o "${tmp_tar}"
+
+        log "Extracting Pale Moon into ${PALEMOON_DIR}..."
+        find "${PALEMOON_DIR}" -mindepth 1 ! -name '.gitkeep' -delete
+        tar -xJf "${tmp_tar}" -C "${PALEMOON_DIR}" --strip-components=1
+        rm -f "${tmp_tar}"
+        trap - EXIT
+    else
+        log "Pale Moon already present in ${PALEMOON_DIR}, skipping download."
+    fi
+
+    # Ensure symlink, icons, and telemetry/auto-update disablement prefs are present
+    mkdir -p "${AIROOT}/usr/bin"
+    ln -sfn /opt/palemoon/palemoon "${AIROOT}/usr/bin/palemoon"
+
+    for sz in 16 32 48 128; do
+        if [ -f "${PALEMOON_DIR}/browser/chrome/icons/default/default${sz}.png" ]; then
+            mkdir -p "${AIROOT}/usr/share/icons/hicolor/${sz}x${sz}/apps"
+            cp -f "${PALEMOON_DIR}/browser/chrome/icons/default/default${sz}.png" \
+                  "${AIROOT}/usr/share/icons/hicolor/${sz}x${sz}/apps/palemoon.png"
+        fi
+    done
+
+    local skel_userjs="${AIROOT}/etc/skel/.moonchild productions/pale moon/default/user.js"
+    if [ -f "${skel_userjs}" ]; then
+        mkdir -p "${PALEMOON_DIR}/defaults/profile" "${PALEMOON_DIR}/defaults/pref"
+        cp -f "${skel_userjs}" "${PALEMOON_DIR}/defaults/profile/user.js"
+        sed 's/^user_pref(/pref(/' "${skel_userjs}" > "${PALEMOON_DIR}/defaults/pref/fennec94-prefs.js"
+    fi
+}
+
+# 2. Build ISO inside privileged Artix Linux Docker container
+build_with_docker() {
+    command -v docker >/dev/null 2>&1 || err "docker is required to build the Fennec 94 ISO."
+
+    log "Pulling ${DOCKER_IMAGE}..."
+    docker pull "${DOCKER_IMAGE}"
+
+    log "Starting privileged Docker build for profile '${PROFILE_NAME}' (${INIT_SYSTEM})..."
+    docker run --rm --privileged \
+        -v "${SCRIPT_DIR}:/src:ro" \
+        -v "${OUT_DIR}:/out" \
+        -e "PROFILE_NAME=${PROFILE_NAME}" \
+        -e "INIT_SYSTEM=${INIT_SYSTEM}" \
+        "${DOCKER_IMAGE}" \
+        /bin/bash -euo pipefail -c '
+            echo "=== Updating Artix container and installing artools-iso ==="
+            pacman-key --init
+            pacman-key --populate artix
+            pacman -Syu --noconfirm artools-iso rsync
+
+            echo "=== Copying iso-profiles and fennec94 profile ==="
+            # Prepare both system and workspace profile directories for artools compatibility
+            mkdir -p /root/artools-workspace/iso-profiles /usr/share/artools/iso-profiles
+            rsync -a --delete /src/common/ /root/artools-workspace/iso-profiles/common/
+            rsync -a --delete "/src/${PROFILE_NAME}/" "/root/artools-workspace/iso-profiles/${PROFILE_NAME}/"
+            rsync -a --delete /src/common/ /usr/share/artools/iso-profiles/common/
+            rsync -a --delete "/src/${PROFILE_NAME}/" "/usr/share/artools/iso-profiles/${PROFILE_NAME}/"
+
+            # Ensure ISO label/branding are picked up if artools-iso.conf supports overrides
+            mkdir -p /root/.config/artools
+            if [ -f /etc/artools/artools-iso.conf ]; then
+                cp /etc/artools/artools-iso.conf /root/.config/artools/artools-iso.conf
+            fi
+
+            echo "=== Running buildiso -p ${PROFILE_NAME} -i ${INIT_SYSTEM} ==="
+            cd /root/artools-workspace/iso-profiles
+            buildiso -p "${PROFILE_NAME}" -i "${INIT_SYSTEM}"
+
+            echo "=== Collecting generated ISO image(s) ==="
+            FOUND_ISOS="$(find /var/cache/artools /var/lib/artools /root/artools-workspace -type f -name "*.iso" 2>/dev/null || true)"
+            if [ -z "${FOUND_ISOS}" ]; then
+                echo "ERROR: No .iso file found after buildiso." >&2
+                exit 1
+            fi
+
+            for iso in ${FOUND_ISOS}; do
+                cp -v "${iso}" /out/
+                if [ -f "${iso}.sha256" ]; then
+                    cp -v "${iso}.sha256" /out/
+                fi
+            done
+        '
+
+    log "Build complete! Resulting ISO file(s) in ${OUT_DIR}:"
+    ls -lh "${OUT_DIR}"/*.iso 2>/dev/null || true
+}
+
+main() {
+    ensure_palemoon
+    build_with_docker
+}
+
+main "$@"

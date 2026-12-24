@@ -1,0 +1,3 @@
+# OpenRC consolefont configuration - Fennec 94
+# Classic Terminus bitmap font on Linux virtual consoles
+consolefont="ter-v16n"

@@ -1,0 +1,5 @@
+#!/bin/sh
+# Fennec 94 strict policy blocker
+echo "[Fennec 94] Execution of 'microsoft-edge-stable' is blocked by system policy." >&2
+echo "[Fennec 94] Please use Pale Moon (/usr/bin/palemoon) instead." >&2
+exit 126

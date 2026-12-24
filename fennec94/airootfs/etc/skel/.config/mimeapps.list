@@ -1,0 +1,12 @@
+[Default Applications]
+x-scheme-handler/http=palemoon.desktop
+x-scheme-handler/https=palemoon.desktop
+x-scheme-handler/ftp=palemoon.desktop
+x-scheme-handler/chrome=palemoon.desktop
+text/html=palemoon.desktop
+application/xhtml+xml=palemoon.desktop
+application/x-extension-htm=palemoon.desktop
+application/x-extension-html=palemoon.desktop
+application/x-extension-shtml=palemoon.desktop
+application/x-extension-xhtml=palemoon.desktop
+application/x-extension-xht=palemoon.desktop

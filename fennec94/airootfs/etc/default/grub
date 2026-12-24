@@ -1,0 +1,24 @@
+# GRUB boot loader configuration - Fennec 94 (Classic Verbose Boot, No Plymouth)
+
+GRUB_DEFAULT="0"
+GRUB_TIMEOUT="3"
+GRUB_DISTRIBUTOR="Fennec 94"
+
+# Classic verbose kernel boot (strictly without quiet or splash)
+GRUB_CMDLINE_LINUX_DEFAULT="loglevel=4"
+GRUB_CMDLINE_LINUX="net.ifnames=0"
+
+# Preload both GPT and MBR modules
+GRUB_PRELOAD_MODULES="part_gpt part_msdos"
+
+# Classic console text boot menu
+GRUB_TERMINAL_INPUT="console"
+GRUB_TERMINAL_OUTPUT="console"
+
+GRUB_DISABLE_RECOVERY="true"
+GRUB_DISABLE_LINUX_RECOVERY="true"
+GRUB_SAVEDEFAULT="true"
+GRUB_DISABLE_OS_PROBER="false"
+
+export GRUB_COLOR_NORMAL="light-gray/black"
+export GRUB_COLOR_HIGHLIGHT="white/blue"

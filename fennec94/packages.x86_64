@@ -1,0 +1,87 @@
+# Fennec 94 Package List (x86_64, OpenRC / NoSystemD)
+# Strictly excludes firefox, plymouth, systemd, and any electron packages.
+
+# Base & Kernel
+base
+linux-lts
+linux-firmware
+mkinitcpio
+mkinitcpio-nfs-utils
+squashfs-tools
+grub
+efibootmgr
+os-prober
+artix-grub-live
+sudo
+nano
+which
+
+# OpenRC Init & Services (NoSystemD)
+openrc
+elogind-openrc
+dbus-openrc
+networkmanager
+networkmanager-openrc
+network-manager-applet
+alsa-utils
+alsa-utils-openrc
+lightdm
+lightdm-openrc
+lightdm-gtk-greeter
+metalog
+metalog-openrc
+acpid
+acpid-openrc
+artix-live-openrc
+
+# Xorg & Drivers
+xorg-server
+xorg-xinit
+xf86-input-libinput
+xf86-video-amdgpu
+xf86-video-ati
+xf86-video-fbdev
+xf86-video-intel
+xf86-video-nouveau
+xf86-video-vesa
+
+# XFCE4 Lightweight Desktop
+xfce4-session
+xfwm4
+xfce4-panel
+xfdesktop
+thunar
+xfce4-settings
+xfce4-terminal
+mousepad
+gtk-engine-murrine
+gtk-engines
+xdg-utils
+xdg-user-dirs
+gvfs
+
+# Office, Graphics & Productivity
+libreoffice-still
+inkscape
+cherrytree
+mtpaint
+dia
+geany
+xarchiver
+galculator
+
+# Multimedia & Communication
+audacious
+mpv
+pidgin
+hexchat
+
+# Classic Games & System Info
+aisleriot
+xbill
+fastfetch
+
+# Fonts
+noto-fonts
+ttf-dejavu
+terminus-font

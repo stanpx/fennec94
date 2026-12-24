@@ -1,2 +1,8 @@
 to_package/
 **/rc.conf
+!fennec94/airootfs/etc/rc.conf
+
+# Fennec 94: ignore extracted Pale Moon binaries & built ISO images (GitHub size limits)
+fennec94/airootfs/opt/palemoon/*
+!fennec94/airootfs/opt/palemoon/.gitkeep
+*.iso
