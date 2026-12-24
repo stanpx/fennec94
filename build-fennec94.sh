@@ -53,9 +53,10 @@ ensure_palemoon() {
         log "Pale Moon already present in ${PALEMOON_DIR}, skipping download."
     fi
 
-    # Ensure symlink, icons, and telemetry/auto-update disablement prefs are present
-    mkdir -p "${AIROOT}/usr/bin"
-    ln -sfn /opt/palemoon/palemoon "${AIROOT}/usr/bin/palemoon"
+    # Ensure icons and telemetry/auto-update disablement prefs are present
+    # Note: /usr/bin/palemoon symlink is created inside the chroot via /root/customize_airootfs.sh
+    # to avoid broken absolute symlinks during buildiso Copying [root-overlay].
+    rm -f "${AIROOT}/usr/bin/palemoon"
 
     for sz in 16 32 48 128; do
         if [ -f "${PALEMOON_DIR}/browser/chrome/icons/default/default${sz}.png" ]; then
@@ -107,9 +108,20 @@ build_with_docker() {
                 cp /etc/artools/artools-iso.conf /root/.config/artools/artools-iso.conf
             fi
 
-            echo "=== Running buildiso -p ${PROFILE_NAME} -i ${INIT_SYSTEM} ==="
+            echo "=== Running buildiso -p ${PROFILE_NAME} -i ${INIT_SYSTEM} -x (prepare rootfs) ==="
             cd /root/artools-workspace/iso-profiles
-            buildiso -p "${PROFILE_NAME}" -i "${INIT_SYSTEM}"
+            buildiso -p "${PROFILE_NAME}" -i "${INIT_SYSTEM}" -x
+
+            echo "=== Running Fennec 94 rootfs customization hook inside chroot ==="
+            ROOTFS_DIR="$(find /var/lib/artools/buildiso/"${PROFILE_NAME}" -maxdepth 3 -type d -name rootfs 2>/dev/null | head -n 1 || true)"
+            if [ -n "${ROOTFS_DIR}" ] && [ -x "${ROOTFS_DIR}/root/customize_airootfs.sh" ]; then
+                artix-chroot "${ROOTFS_DIR}" /root/customize_airootfs.sh
+            else
+                echo "WARNING: rootfs or /root/customize_airootfs.sh not found (${ROOTFS_DIR}); continuing."
+            fi
+
+            echo "=== Running buildiso -p ${PROFILE_NAME} -i ${INIT_SYSTEM} -sc (squash & create ISO) ==="
+            buildiso -p "${PROFILE_NAME}" -i "${INIT_SYSTEM}" -sc
 
             echo "=== Collecting generated ISO image(s) ==="
             FOUND_ISOS="$(find /var/cache/artools /var/lib/artools /root/artools-workspace -type f -name "*.iso" 2>/dev/null || true)"

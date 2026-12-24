@@ -15,6 +15,7 @@ live-session:
   services:
     - acpid
     - alsasound
+    - consolefont
     - dbus
     - elogind
     - lightdm

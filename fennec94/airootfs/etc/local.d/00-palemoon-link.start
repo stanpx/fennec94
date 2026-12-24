@@ -1,0 +1,5 @@
+#!/bin/sh
+# Fennec 94 fallback: ensure /usr/bin/palemoon symlink exists on boot
+if [ -x /opt/palemoon/palemoon ] && [ ! -e /usr/bin/palemoon ]; then
+    ln -sf /opt/palemoon/palemoon /usr/bin/palemoon
+fi
