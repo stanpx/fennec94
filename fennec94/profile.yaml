@@ -27,7 +27,7 @@ live-session:
 
 rootfs:
   packages:
-    - linux-lts
+    - linux
     - linux-firmware
     - mkinitcpio
     - mkinitcpio-nfs-utils

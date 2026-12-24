@@ -3,7 +3,7 @@
 
 # Base & Kernel
 base
-linux-lts
+linux
 linux-firmware
 mkinitcpio
 mkinitcpio-nfs-utils
