@@ -15,6 +15,7 @@ AIROOT="${PROFILE_DIR}/airootfs"
 PALEMOON_DIR="${AIROOT}/opt/palemoon"
 PALEMOON_URL="${PALEMOON_URL:-https://www.palemoon.org/download.php?mirror=us&bits=64&type=linuxgtk3}"
 DOCKER_IMAGE="${DOCKER_IMAGE:-artixlinux/artixlinux:latest}"
+ARTOOLS_WORK_DIR="${ARTOOLS_WORK_DIR:-/tmp/artools-work}"
 
 log() {
     printf '\033[1;34m[Fennec 94]\033[0m %s\n' "$*"
@@ -78,6 +79,16 @@ ensure_palemoon() {
 build_with_docker() {
     command -v docker >/dev/null 2>&1 || err "docker is required to build the Fennec 94 ISO."
 
+    cleanup_artools_work() {
+        rm -rf "${ARTOOLS_WORK_DIR}" 2>/dev/null || true
+    }
+    trap cleanup_artools_work EXIT
+    trap 'exit 130' INT
+    trap 'exit 143' TERM
+
+    rm -rf "${ARTOOLS_WORK_DIR}" 2>/dev/null || true
+    mkdir -p "${ARTOOLS_WORK_DIR}"
+
     log "Pulling ${DOCKER_IMAGE}..."
     docker pull "${DOCKER_IMAGE}"
 
@@ -85,10 +96,29 @@ build_with_docker() {
     docker run --rm --privileged \
         -v "${SCRIPT_DIR}:/src:ro" \
         -v "${OUT_DIR}:/build" \
+        -v "${ARTOOLS_WORK_DIR}:/var/lib/artools" \
         -e "PROFILE_NAME=${PROFILE_NAME}" \
         -e "INIT_SYSTEM=${INIT_SYSTEM}" \
         "${DOCKER_IMAGE}" \
         /bin/bash -euo pipefail -c '
+            cleanup_container() {
+                local dev mp rest
+                local mounts=()
+                while read -r dev mp rest; do
+                    case "${mp}" in
+                        /var/lib/artools/*) mounts+=("${mp}") ;;
+                    esac
+                done < /proc/mounts
+                if [ "${#mounts[@]}" -gt 0 ]; then
+                    printf "%s\n" "${mounts[@]}" | sort -r | while IFS= read -r mp; do
+                        umount -lf "${mp}" 2>/dev/null || true
+                    done
+                fi
+                rm -rf /var/lib/artools/* /var/lib/artools/.[!.]* /var/lib/artools/..?* 2>/dev/null || true
+            }
+            trap cleanup_container EXIT
+            cleanup_container
+
             echo "=== Configuring fast Americas Artix mirrors and DisableDownloadTimeout ==="
             cat <<"EOF" > /etc/pacman.d/mirrorlist
 # Fast Americas Artix Linux mirrors + primary mirror fallback
