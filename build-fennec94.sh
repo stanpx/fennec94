@@ -84,7 +84,7 @@ build_with_docker() {
     log "Starting privileged Docker build for profile '${PROFILE_NAME}' (${INIT_SYSTEM})..."
     docker run --rm --privileged \
         -v "${SCRIPT_DIR}:/src:ro" \
-        -v "${OUT_DIR}:/out" \
+        -v "${OUT_DIR}:/build" \
         -e "PROFILE_NAME=${PROFILE_NAME}" \
         -e "INIT_SYSTEM=${INIT_SYSTEM}" \
         "${DOCKER_IMAGE}" \
@@ -108,34 +108,42 @@ build_with_docker() {
                 cp /etc/artools/artools-iso.conf /root/.config/artools/artools-iso.conf
             fi
 
-            echo "=== Running buildiso -p ${PROFILE_NAME} -i ${INIT_SYSTEM} -x (prepare rootfs) ==="
             cd /root/artools-workspace/iso-profiles
-            buildiso -p "${PROFILE_NAME}" -i "${INIT_SYSTEM}" -x
 
-            echo "=== Running Fennec 94 rootfs customization hook inside chroot ==="
-            ROOTFS_DIR="$(find /var/lib/artools/buildiso/"${PROFILE_NAME}" -maxdepth 3 -type d -name rootfs 2>/dev/null | head -n 1 || true)"
-            if [ -n "${ROOTFS_DIR}" ] && [ -x "${ROOTFS_DIR}/root/customize_airootfs.sh" ]; then
-                artix-chroot "${ROOTFS_DIR}" /root/customize_airootfs.sh
-            else
-                echo "WARNING: rootfs or /root/customize_airootfs.sh not found (${ROOTFS_DIR}); continuing."
+            echo "=== Running full buildiso -p ${PROFILE_NAME} -i ${INIT_SYSTEM} ==="
+            buildiso -p "${PROFILE_NAME}" -i "${INIT_SYSTEM}"
+
+            # Check if the final .iso was already generated; if not, run customization hook + explicit -sc and -bc stages
+            FOUND_ISOS="$(find /root /var -name "*.iso" 2>/dev/null || true)"
+            if [ -z "${FOUND_ISOS}" ]; then
+                echo "=== No .iso yet; running rootfs customization hook (if present) and explicit -sc / -bc stages ==="
+                ROOTFS_DIR="$(find /var/lib/artools/buildiso/"${PROFILE_NAME}" -maxdepth 3 -type d -name rootfs 2>/dev/null | head -n 1 || true)"
+                if [ -n "${ROOTFS_DIR}" ] && [ -x "${ROOTFS_DIR}/root/customize_airootfs.sh" ]; then
+                    artix-chroot "${ROOTFS_DIR}" /root/customize_airootfs.sh
+                fi
+
+                echo "=== Running buildiso -p ${PROFILE_NAME} -i ${INIT_SYSTEM} -sc ==="
+                buildiso -p "${PROFILE_NAME}" -i "${INIT_SYSTEM}" -sc
+
+                echo "=== Running buildiso -p ${PROFILE_NAME} -i ${INIT_SYSTEM} -bc ==="
+                buildiso -p "${PROFILE_NAME}" -i "${INIT_SYSTEM}" -bc
+
+                FOUND_ISOS="$(find /root /var -name "*.iso" 2>/dev/null || true)"
             fi
 
-            echo "=== Running buildiso -p ${PROFILE_NAME} -i ${INIT_SYSTEM} -sc (squash & create ISO) ==="
-            buildiso -p "${PROFILE_NAME}" -i "${INIT_SYSTEM}" -sc
-
-            echo "=== Collecting generated ISO image(s) ==="
-            FOUND_ISOS="$(find /var/cache/artools /var/lib/artools /root/artools-workspace -type f -name "*.iso" 2>/dev/null || true)"
+            echo "=== Collecting generated ISO image(s) into /build/ ==="
             if [ -z "${FOUND_ISOS}" ]; then
-                echo "ERROR: No .iso file found after buildiso." >&2
+                echo "ERROR: No .iso file found in /root or /var after all buildiso stages." >&2
                 exit 1
             fi
 
-            for iso in ${FOUND_ISOS}; do
-                cp -v "${iso}" /out/
+            while IFS= read -r iso; do
+                [ -n "${iso}" ] || continue
+                cp -v "${iso}" /build/
                 if [ -f "${iso}.sha256" ]; then
-                    cp -v "${iso}.sha256" /out/
+                    cp -v "${iso}.sha256" /build/
                 fi
-            done
+            done <<< "${FOUND_ISOS}"
         '
 
     log "Build complete! Resulting ISO file(s) in ${OUT_DIR}:"
