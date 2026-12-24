@@ -35,6 +35,7 @@ rootfs:
     - grub
     - efibootmgr
     - os-prober
+    - ex-vi-compat
     - openrc
     - acpid
     - metalog
@@ -62,18 +63,16 @@ rootfs:
     - mousepad
     - libreoffice-still
     - inkscape
+    - gimp
+    - viewnior
     - cherrytree
-    - mtpaint
-    - dia
     - audacious
     - mpv
-    - pidgin
     - hexchat
     - geany
     - xarchiver
     - galculator
-    - aisleriot
-    - xbill
+    - gnome-mines
     - fastfetch
     - noto-fonts
     - ttf-dejavu

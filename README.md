@@ -80,6 +80,6 @@ El script realiza automáticamente los siguientes pasos:
 ## Estructura del perfil `fennec94/`
 
 - `fennec94/profile.conf` y `fennec94/profile.yaml`: identidad, servicios OpenRC y definición de perfil.
-- `fennec94/packages.x86_64`: lista de paquetes (`linux-lts`, OpenRC, XFCE4 ligero, LibreOffice Still, Inkscape, CherryTree, mtPaint, Dia, Audacious, mpv, Pidgin, HexChat, Geany, Xarchiver, Galculator, Aisleriot, xbill, Fastfetch y fuentes).
+- `fennec94/packages.x86_64`: lista de paquetes (`linux-lts`, OpenRC, `ex-vi-compat`, XFCE4 ligero, LibreOffice Still, Inkscape, GIMP, Viewnior, CherryTree, Audacious, mpv, HexChat, Geany, Xarchiver, Galculator, GNOME Mines, Fastfetch y fuentes).
 - `fennec94/airootfs/` (enlazado también como `fennec94/root-overlay`): overlay completo del sistema y `/etc/skel`.
 - `build-fennec94.sh`: script automatizado de descarga de Pale Moon y compilación vía Docker.
